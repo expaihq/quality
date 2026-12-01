@@ -1,4 +1,4 @@
-# Shiplight Quality
+# expaihq Quality
 
 ## Try Quality on a project (in Claude Code)
 
@@ -7,7 +7,7 @@ Claude Code:
 
 ```bash
 cd /path/to/your/project
-npx skills add ShiplightAI/quality/agent-skills \
+npx skills add expaihq/quality/agent-skills \
   --skill quality --agent claude-code -y
 ```
 
@@ -93,7 +93,7 @@ skills can be used together or separately.
 Install the optional `spec-project` skill for Claude Code:
 
 ```bash
-npx skills add ShiplightAI/quality/agent-skills \
+npx skills add expaihq/quality/agent-skills \
   --skill spec-project --agent claude-code -y
 ```
 
@@ -125,7 +125,7 @@ local-only observations:
 ```bash
 GITHUB_TOKEN="$(gh auth token)" \
 QUALITY_PROJECT_ROOT=/absolute/path/to/project \
-  pnpm --filter @shiplightai/quality-explorer dev
+  pnpm --filter @expaihq/quality-explorer dev
 ```
 
 The token is passed only to the local process. `dev` starts the Next.js
@@ -137,4 +137,4 @@ when the process starts and cannot be changed by a browser request.
 
 ## License
 
-Shiplight Quality is available under the MIT License. See [LICENSE](LICENSE).
+expaihq Quality is available under the MIT License. See [LICENSE](LICENSE).

@@ -1,5 +1,5 @@
 import { relative, resolve } from "node:path";
-import { parseQualityMap, validateQualityMap } from "@shiplightai/quality-map";
+import { parseQualityMap, validateQualityMap } from "@expaihq/quality-map";
 import { printCommandError, type CommandResult } from "./result";
 
 function printValidateHelp(): void {

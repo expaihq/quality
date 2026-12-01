@@ -1,5 +1,5 @@
 {
-  "name": "@shiplightai/quality-tools",
+  "name": "@expaihq/quality-tools",
   "version": "0.3.3",
   "type": "module",
   "description": "Quality graph analysis and canonical workflow-observation tools.",
@@ -30,10 +30,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ShiplightAI/quality.git",
+    "url": "git+https://github.com/expaihq/quality.git",
     "directory": "packages/quality-tools"
   },
-  "author": "Shiplight",
+  "author": "expaihq",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -50,8 +50,8 @@
     "yaml": "2.9.0"
   },
   "devDependencies": {
-    "@shiplightai/quality-core": "workspace:*",
-    "@shiplightai/quality-map": "workspace:*",
+    "@expaihq/quality-core": "workspace:*",
+    "@expaihq/quality-map": "workspace:*",
     "@types/node": "25.9.1",
     "tsup": "8.3.5",
     "typescript": "5.9.3"

@@ -72,11 +72,11 @@ if ((failures > 0)); then
 fi
 
 forbid_regex \
-  'npx( --yes)? @shiplightai/quality-tools( |$)' \
+  'npx( --yes)? @expaihq/quality-tools( |$)' \
   "${skill_root}" \
   "quality-tools command examples must pin the 0.3 interface"
 
-if ! grep -Eq '@shiplightai/quality-tools@\^0\.3\.0 observations --help' \
+if ! grep -Eq '@expaihq/quality-tools@\^0\.3\.0 observations --help' \
   "${skill_root}/SKILL.md"; then
   fail "SKILL.md must verify the 0.3 observations interface before use"
 fi
@@ -135,7 +135,7 @@ if ! grep -Fq '`spec-project` is installed for the active agent' \
 fi
 
 observation_template="${skill_root}/references/improve/assets/quality-observations.template.json"
-if ! npx --yes @shiplightai/quality-tools@^0.3.0 observations validate \
+if ! npx --yes @expaihq/quality-tools@^0.3.0 observations validate \
   "${observation_template}" >/dev/null; then
   fail "published quality-tools must accept the canonical observation template"
 fi

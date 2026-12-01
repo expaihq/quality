@@ -5,7 +5,7 @@ import type {
   ObservationSourceProfileEnvStatus,
   ScanResult,
   TargetEvaluationSnapshot,
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 
 // Per-project scan cache (spec 045). Mounted in the QC layout, which persists across its child
 // routes (overview / reviews / explorer), so a scan of a given project is reused when the user

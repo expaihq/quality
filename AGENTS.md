@@ -16,12 +16,12 @@ Quality evaluates evidence independently of the systems that produce it.
 - `packages/core` may depend on `packages/quality-map`.
 - `packages/quality-tools` may bundle and expose curated APIs from both.
 - `packages/ui` consumes public read models and must not import filesystem,
-  GitHub, authentication, or Shiplight platform code.
+  GitHub, authentication, or hosted platform code.
 - `apps/explorer` supplies the local filesystem adapter and application shell.
 - `agent-skills/quality` consumes the published CLI contract.
 
 Do not introduce dependencies from the engine into evidence producers or from
-open-source packages into the Shiplight platform monorepo.
+open-source packages into a hosted platform monorepo.
 
 ## Version bumps
 
@@ -33,7 +33,7 @@ Count from the **published** version, never from what `package.json` currently
 says. Between releases the manifest sits on the last published number with
 unreleased work on top, so it is not the base — and a number that was set in the
 repo but never published (`quality-core` `0.2.0`) is a dead end that nothing
-counts from. Read the base with `npm view @shiplightai/<package> version`.
+counts from. Read the base with `npm view @expaihq/<package> version`.
 
 A bump moves the size approval with it: `approvedIncrease.version` in
 `packages/quality-tools/package-size.json` must equal the new `package.json`
@@ -45,7 +45,7 @@ Releases go out through the **Publish packages** workflow
 (`.github/workflows/publish.yml`), run manually from the Actions tab against
 `main`. npm authenticates it by OIDC (trusted publishing), so this repository
 holds no npm token and a maintainer's 2FA never enters the loop. Each package
-carries a trusted publisher on npmjs.com naming `ShiplightAI/quality` and that
+carries a trusted publisher on npmjs.com naming `expaihq/quality` and that
 workflow file; renaming the file breaks publishing until the npm side is
 updated to match.
 

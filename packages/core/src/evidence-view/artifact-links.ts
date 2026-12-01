@@ -1,4 +1,4 @@
-import type { QualityMapSourceAttribution } from "@shiplightai/quality-map";
+import type { QualityMapSourceAttribution } from "@expaihq/quality-map";
 import type { FallbackEvidenceHint } from "../markdown-fallback/types";
 import type {
   ArtifactPortability,

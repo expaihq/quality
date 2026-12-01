@@ -9,8 +9,8 @@ import {
   type ExpectedBehavior,
   type ReleaseWorkflowEvidence,
   type RepositoryFacts,
-} from "@shiplightai/quality-core/release-intelligence";
-import { observationSelectionForProfile } from "@shiplightai/quality-core/release-intelligence/operations";
+} from "@expaihq/quality-core/release-intelligence";
+import { observationSelectionForProfile } from "@expaihq/quality-core/release-intelligence/operations";
 
 describe("release intelligence public contract", () => {
   it("derives a deterministic release decision from provider-neutral facts", () => {

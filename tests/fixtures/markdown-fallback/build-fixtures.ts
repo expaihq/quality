@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { MarkdownArtifactSource } from "@shiplightai/quality-core";
+import type { MarkdownArtifactSource } from "@expaihq/quality-core";
 
 export const markdownFallbackFixtureRoot = path.resolve("tests/fixtures/markdown-fallback");
 

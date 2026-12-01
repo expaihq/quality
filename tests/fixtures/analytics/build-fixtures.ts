@@ -1,6 +1,6 @@
 import path from "node:path";
-import { buildMarkdownFallbackBatch } from "@shiplightai/quality-core";
-import { parseQualityMaps, type QualityMapSource } from "@shiplightai/quality-map";
+import { buildMarkdownFallbackBatch } from "@expaihq/quality-core";
+import { parseQualityMaps, type QualityMapSource } from "@expaihq/quality-map";
 import { projectIndexScanResult } from "../project-index/build-fixtures";
 
 export const analyticsFixtureRoot = path.resolve("tests/fixtures/analytics");

@@ -4,7 +4,7 @@ import type {
   ProjectScanTarget,
   QualityMapParseBatch,
   ScanResult
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 
 export function projectIndexScanResult(input: {
   readonly artifacts?: readonly DiscoveredArtifact[];

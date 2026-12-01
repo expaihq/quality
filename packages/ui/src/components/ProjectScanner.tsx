@@ -14,22 +14,22 @@ import type {
   ScanDiagnostic,
   ScanMode,
   ScanResult
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import {
   applySavedQcView,
   findSavedQcView,
   resolveSavedQcViews
-} from "@shiplightai/quality-core/views";
+} from "@expaihq/quality-core/views";
 import {
   buildProjectIndex,
   detectSourceClassificationChanges
-} from "@shiplightai/quality-core/project-index";
+} from "@expaihq/quality-core/project-index";
 import {
   buildWorkspace,
   type WorkspaceDetailKind,
   type WorkspaceNavigationState,
   type WorkspaceSectionId
-} from "@shiplightai/quality-core/workspace";
+} from "@expaihq/quality-core/workspace";
 import { ObservationAuditPanel } from "./ObservationAuditPanel";
 import { RecommendationsPanel } from "./RecommendationsPanel";
 import {

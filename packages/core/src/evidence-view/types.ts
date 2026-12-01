@@ -1,7 +1,7 @@
 import type {
   QualityMapDiagnosticSeverity,
   QualityMapSourceAttribution
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import type { ScanResult } from "../discovery/types";
 import type { MarkdownSourceAttribution } from "../markdown-fallback/types";
 import type {

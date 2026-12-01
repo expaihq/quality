@@ -1,4 +1,4 @@
-import { generateFixPrompts, type FixPromptRecord } from "@shiplightai/quality-core";
+import { generateFixPrompts, type FixPromptRecord } from "@expaihq/quality-core";
 import { describe, expect, it } from "vitest";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 

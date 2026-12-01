@@ -3,11 +3,10 @@ name: Publish packages
 # Manual release. npm authenticates this workflow by OIDC (trusted publishing),
 # so there is no NPM_TOKEN anywhere in this repository and no maintainer 2FA
 # prompt in the loop. Each package must have a trusted publisher configured on
-# npmjs.com pointing at `ShiplightAI/quality` and this workflow file name.
+# npmjs.com pointing at `expaihq/quality` and this workflow file name.
 # `AGENTS.md` ("Publishing") carries the procedure and the version rule.
 #
-# Unlike shiplight-cli's publish workflows, this one does NOT compute or push a
-# version bump. Versions are decided in a reviewed `chore: release` commit on
+# This workflow does NOT compute or push a version bump. Versions are decided in a reviewed `chore: release` commit on
 # main, because `packages/quality-tools/package-size.json` records a
 # version-specific `approvedIncrease` that only a human maintainer may write. A
 # workflow that bumped the version by itself would invalidate that approval on
@@ -91,10 +90,10 @@ jobs:
         run: pnpm test
 
       - name: Check quality-tools package size
-        run: pnpm --filter @shiplightai/quality-tools check:size
+        run: pnpm --filter @expaihq/quality-tools check:size
 
       - name: Check quality-ui package size
-        run: pnpm --filter @shiplightai/quality-ui check:size
+        run: pnpm --filter @expaihq/quality-ui check:size
 
       # Dependency order: quality-map, then quality-core, then the two packages
       # that consume it. pnpm rewrites the `workspace:` ranges to real versions

@@ -11,7 +11,7 @@ import {
   type ObservationRecordStatus,
   type QualityObservationManifest,
   type QualityObservationManifestRecord
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { optionValue } from "./args";
 import { printCommandError, type CommandResult } from "./result";
 

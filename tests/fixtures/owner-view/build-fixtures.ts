@@ -1,6 +1,6 @@
 import path from "node:path";
-import { buildMarkdownFallbackBatch } from "@shiplightai/quality-core";
-import { parseQualityMaps } from "@shiplightai/quality-map";
+import { buildMarkdownFallbackBatch } from "@expaihq/quality-core";
+import { parseQualityMaps } from "@expaihq/quality-map";
 import { markdownArtifactSource } from "../markdown-fallback/build-fixtures";
 import { projectIndexScanResult } from "../project-index/build-fixtures";
 

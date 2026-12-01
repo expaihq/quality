@@ -3,7 +3,7 @@ import { chmod, mkdir, mkdtemp, rm, rename, symlink, unlink, writeFile } from "n
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { scanProject, supportedArtifactPatterns } from "@shiplightai/quality-core";
+import { scanProject, supportedArtifactPatterns } from "@expaihq/quality-core";
 import {
   createNonQualityFiles,
   createFixtureProject,
@@ -41,7 +41,7 @@ describe("local project discovery", () => {
     transport: "github-actions"
     observation_path: "quality-observations.json"
     github:
-      repo: "ShiplightAI/monots"
+      repo: "ExampleOrg/monots"
       workflow: "publish-cli.yml"
       artifact_names:
         - "qc-observations-cli"

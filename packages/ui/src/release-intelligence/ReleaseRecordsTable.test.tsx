@@ -4,7 +4,7 @@ import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import type { ReleaseListItemView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseListItemView } from "@expaihq/quality-core/release-intelligence";
 import { ReleaseRecordsTable } from "./ReleaseRecordsTable";
 import { ReleaseUiHostProvider } from "./host";
 
@@ -38,11 +38,11 @@ afterEach(() => cleanup());
 
 const record: ReleaseListItemView = {
   id: "release-1",
-  repository: "ShiplightAI/store",
+  repository: "ExampleOrg/store",
   workflowName: "Publish",
   source: "workflow_gate",
   workflowRunId: "42",
-  workflowUrl: "https://github.com/ShiplightAI/store/actions/runs/42",
+  workflowUrl: "https://github.com/ExampleOrg/store/actions/runs/42",
   commitSha: "a".repeat(40),
   environment: "production",
   components: ["web"],
@@ -85,7 +85,7 @@ describe("ReleaseRecordsTable", () => {
     );
     expect(screen.getByRole("link", { name: "aaaaaaaa" })).toHaveAttribute(
       "href",
-      `https://github.com/ShiplightAI/store/commit/${"a".repeat(40)}`,
+      `https://github.com/ExampleOrg/store/commit/${"a".repeat(40)}`,
     );
   });
 

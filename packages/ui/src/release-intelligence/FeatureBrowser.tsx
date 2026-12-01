@@ -15,7 +15,7 @@ import {
 import {
   githubSourceUrl,
   type ReleaseFeatureBrowserView,
-} from "@shiplightai/quality-core/release-intelligence";
+} from "@expaihq/quality-core/release-intelligence";
 import { useRef, useState } from "react";
 import "./FeatureBrowser.css";
 

@@ -5,8 +5,8 @@ import { MantineProvider } from "@mantine/core";
 import { cleanup, screen } from "@testing-library/react";
 import { render } from "../testing";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import type { ScanResult } from "@shiplightai/quality-core";
-import type { TargetSummary } from "@shiplightai/quality-core/workspace";
+import type { ScanResult } from "@expaihq/quality-core";
+import type { TargetSummary } from "@expaihq/quality-core/workspace";
 import { FeatureIndex } from "./FeatureIndex";
 
 beforeAll(() => {

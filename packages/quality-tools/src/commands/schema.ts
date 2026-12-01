@@ -1,4 +1,4 @@
-import { serializeQualityMapJsonSchema } from "@shiplightai/quality-map";
+import { serializeQualityMapJsonSchema } from "@expaihq/quality-map";
 import { printCommandError, type CommandResult } from "./result";
 
 function printSchemaHelp(): void {

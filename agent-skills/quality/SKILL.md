@@ -82,14 +82,14 @@ Example:
 
 ```text
 repository: monots
-project: Shiplight developer tooling
+project: Example developer tooling
 features:
 ├── 001-web-agent-engine
-├── 002-shiplightai-cli
-└── 003-shiplightai-mcp-server
+├── 002-example-cli
+└── 003-example-mcp-server
 
-view shiplightai = [001-web-agent-engine, 002-shiplightai-cli]
-view mcp-server = [001-web-agent-engine, 003-shiplightai-mcp-server]
+view cli = [001-web-agent-engine, 002-example-cli]
+view mcp-server = [001-web-agent-engine, 003-example-mcp-server]
 ```
 
 CLI and MCP are independently releasable scopes. A particular CLI tarball or
@@ -154,11 +154,11 @@ exact key in the same change.
 ## Tool version gate
 
 This skill's canonical-observation contract requires
-`@shiplightai/quality-tools` 0.3.0. Before invoking `quality-tools` or authoring
+`@expaihq/quality-tools` 0.3.0. Before invoking `quality-tools` or authoring
 observation configuration, verify that interface:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 observations --help
+npx --yes @expaihq/quality-tools@^0.3.0 observations --help
 ```
 
 Do not fall back to an unversioned package or 0.2.x. If the pinned package is
@@ -254,8 +254,8 @@ rise.
 ## Relationship to evidence producers
 
 Quality maps and judges existing evidence. It may hand a concrete evidence gap to a
-producer such as `/shiplight cover`, `/shiplight create-yaml-tests`, or
-`/shiplight create-agent-verification`. Producers create or run tests and other
+producer, such as the testing skill the project has adopted or the coding agent
+run as a separate test-writing step. Producers create or run tests and other
 verification methods; Quality confirms the resulting artifact, connects it to the graph, and
 remeasures. The only producer-side exception is the explicitly authorized
 mechanical workflow glue defined above.

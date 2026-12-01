@@ -5,8 +5,8 @@
 # tests, and is proposed as `candidate` for human ratification. Scope excludes
 # `agent-skills/` by the project owner's instruction.
 project:
-  id: "shiplight-quality"
-  name: "Shiplight Quality"
+  id: "expaihq-quality"
+  name: "expaihq Quality"
   summary: >-
     Open-source process and toolset that connects product intent to independent,
     repeatable proof. It maintains a quality graph in `.quality/`, ingests runtime
@@ -282,7 +282,7 @@ features:
     open_questions:
       - "Which CLI flags and exit codes are a stable contract that the agent skill may depend on across minor versions?"
     residual_risks:
-      - "The `quality` agent skill pins `@shiplightai/quality-tools@^0.3.0`; a breaking change inside that range breaks every installed skill at once."
+      - "The `quality` agent skill pins `@expaihq/quality-tools@^0.3.0`; a breaking change inside that range breaks every installed skill at once."
 
   - id: "006-quality-presentation"
     name: "Quality presentation and Explorer"
@@ -360,7 +360,7 @@ cross_feature_concerns:
     notes: >-
       quality-map is the lowest contract, core may depend on it, quality-tools
       bundles both, quality-ui must not import filesystem, GitHub, auth, or
-      platform code, and no open-source package may depend on the Shiplight
+      platform code, and no open-source package may depend on a hosted
       platform monorepo.
 
   - id: "no-canonical-observations"

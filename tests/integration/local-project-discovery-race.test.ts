@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { ProjectScanTarget } from "@shiplightai/quality-core";
+import type { ProjectScanTarget } from "@expaihq/quality-core";
 
 describe("local project discovery filesystem races", () => {
   afterEach(() => {
@@ -33,7 +33,7 @@ describe("local project discovery filesystem races", () => {
       await mkdir(path.dirname(artifactPath), { recursive: true });
       await writeFile(artifactPath, "# Project Spec", "utf8");
 
-      const { findArtifacts } = await import("@shiplightai/quality-core");
+      const { findArtifacts } = await import("@expaihq/quality-core");
       const target: ProjectScanTarget = {
         inputPath: root,
         resolvedPath: root,

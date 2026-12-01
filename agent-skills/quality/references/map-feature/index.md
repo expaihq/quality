@@ -32,8 +32,8 @@ existing verification method evaluates each check?
 `map-feature` reads verification-method and evidence facts and connects them to
 the graph; it does not generate the evidence:
 
-- It does **not** create tests or pick testing strategy — that is `/shiplight
-  cover`. This command reads the test-spec, the test-report, and the actual
+- It does **not** create tests or pick testing strategy — that is the test
+  producer (the project's testing skill or the coding agent). This command reads the test-spec, the test-report, and the actual
   test files and indexes what exists.
 - It does **not** wire observations, observation sets, or saved views—that is
   `improve`; it does not run the engine—that is `assess`.
@@ -52,7 +52,7 @@ and `proof_gap` guidance. It is structural only: no run outcomes, timestamps,
 freshness, or confidence rollups (those are observations/evaluations).
 
 It does **not** author `test-spec.md` / `test-report.md` (owned by
-`/shiplight cover`, in `specs/<feature>/`), the dev-owned testing strategy
+the test producer, in `specs/<feature>/`), the dev-owned testing strategy
 (`TESTING.md`), `.quality/project-map.yaml` (owned by `map-project`), or
 `.quality/config/*` and `.quality/generated/*` (owned by `improve` and the
 engine).
@@ -113,7 +113,7 @@ Keep the map structural: verification methods, declared priority, and evidence g
 belong here; run outcomes and derived judgments do not. Preserve stable ids so
 downstream observation and evaluation systems can join on them. Copy
 `assets/quality-map.template.yaml` for new maps and validate with
-`npx --yes @shiplightai/quality-tools@^0.3.0 validate <map-path>` (the engine's own
+`npx --yes @expaihq/quality-tools@^0.3.0 validate <map-path>` (the engine's own
 validator; see "Validate" below).
 
 ## Unit Test Evidence
@@ -308,14 +308,14 @@ check compact and secondary — do not let it carry the feature's coverage story
 5. **Set provenance.** Set `structure_provenance` honestly. Surface unvalidated,
    highest-priority checks for human validation.
 6. **Schema-validate.** Run
-   `npx --yes @shiplightai/quality-tools@^0.3.0 validate <map-path>`. It runs the
+   `npx --yes @expaihq/quality-tools@^0.3.0 validate <map-path>`. It runs the
    engine's real validator—unknown-field, required-field, duplicate-id,
    source-ref, and evidence-path checks—and exits non-zero on any error
    (warnings pass). This is the source of truth for the contract, not a static
    schema copy. Print the current JSON Schema for reference:
 
    ```bash
-   npx --yes @shiplightai/quality-tools@^0.3.0 schema
+   npx --yes @expaihq/quality-tools@^0.3.0 schema
    ```
 
    Keep the map structural—no run outcomes or rollups.
@@ -332,11 +332,11 @@ check compact and secondary — do not let it carry the feature's coverage story
 
 | Artifact | Template | Validate |
 | --- | --- | --- |
-| `.quality/evidence/<target>/quality-map.yaml` | `assets/quality-map.template.yaml` | `npx --yes @shiplightai/quality-tools@^0.3.0 validate <map>` (`… schema` prints the contract) |
+| `.quality/evidence/<target>/quality-map.yaml` | `assets/quality-map.template.yaml` | `npx --yes @expaihq/quality-tools@^0.3.0 validate <map>` (`… schema` prints the contract) |
 
 Map-side vocabularies and ownership live in
-`_shared/vocabularies.md`. For `test-spec.md` / `test-report.md` see `/shiplight
-cover`; for `.quality/config/*` see `improve`.
+`_shared/vocabularies.md`. For `test-spec.md` / `test-report.md` see the test
+producer; for `.quality/config/*` see `improve`.
 
 ## Operating Rules
 
@@ -356,8 +356,8 @@ cover`; for `.quality/config/*` see `improve`.
 
 ## When Not To Use
 
-- When the user wants tests created or a testing strategy chosen: use
-  `/shiplight cover`.
+- When the user wants tests created or a testing strategy chosen: use the
+  test producer (the project's testing skill or the coding agent).
 - When the user wants project-wide improvement, runtime wiring, observation
   sets, saved views, or recommendation-driven work: use `improve`.
 - When the user wants the current scores refreshed without source changes: use

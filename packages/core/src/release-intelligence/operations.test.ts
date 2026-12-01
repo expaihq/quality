@@ -30,14 +30,14 @@ describe("release fact compilation helpers", () => {
 
   it("matches only the release repository using case-insensitive GitHub coordinates", () => {
     expect(
-      observationProfileTargetsRepository("ShiplightAI/shipyard", "shiplightai/SHIPYARD"),
+      observationProfileTargetsRepository("ExampleOrg/shipyard", "exampleorg/SHIPYARD"),
     ).toBe(true);
     expect(
-      observationProfileTargetsRepository("ShiplightAI/private", "ShiplightAI/shipyard"),
+      observationProfileTargetsRepository("ExampleOrg/private", "ExampleOrg/shipyard"),
     ).toBe(false);
-    expect(observationProfileTargetsRepository("invalid", "ShiplightAI/shipyard")).toBe(false);
+    expect(observationProfileTargetsRepository("invalid", "ExampleOrg/shipyard")).toBe(false);
     expect(
-      observationProfileTargetsRepository("ShiplightAI/shipyard/extra", "ShiplightAI/shipyard"),
+      observationProfileTargetsRepository("ExampleOrg/shipyard/extra", "ExampleOrg/shipyard"),
     ).toBe(false);
   });
 

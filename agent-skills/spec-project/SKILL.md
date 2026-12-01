@@ -1,6 +1,6 @@
 ---
 name: spec-project
-description: Drive specification-led project development from product intent through implementation and durable testing evidence. Use when an agent needs to create or refine a PRD, break a product into features, maintain accepted feature specs as current product snapshots rather than chronological change logs, reconcile a product change into existing feature specs before considering a new feature, orchestrate specification, planning, and implementation, or orchestrate /shiplight cover so it produces test-spec.md, tests, and test-report.md. Use portable Markdown by default; delegate to GitHub Spec Kit only when the repository has adopted it or the user explicitly requests it.
+description: Drive specification-led project development from product intent through implementation and durable testing evidence. Use when an agent needs to create or refine a PRD, break a product into features, maintain accepted feature specs as current product snapshots rather than chronological change logs, reconcile a product change into existing feature specs before considering a new feature, orchestrate specification, planning, and implementation, or orchestrate the project's test producer so it produces test-spec.md, tests, and test-report.md. Use portable Markdown by default; delegate to GitHub Spec Kit only when the repository has adopted it or the user explicitly requests it.
 ---
 
 # Spec Project
@@ -22,13 +22,16 @@ ownership of artifacts produced by a lower-level workflow.
 | `specs/NNN-feature-name/spec.md` | Spec Kit in Spec Kit mode; portable coding agent otherwise: accepted product behavior |
 | `specs/NNN-feature-name/plan.md` | Spec Kit in Spec Kit mode; portable coding agent otherwise: implementation approach |
 | `specs/NNN-feature-name/tasks.md` | Spec Kit in Spec Kit mode; portable coding agent otherwise: executable work |
-| `specs/NNN-feature-name/test-spec.md` | `/shiplight cover`: what must be verified and at what declared priority |
-| `specs/NNN-feature-name/test-report.md` | `/shiplight cover`: tests, commands, and observed results |
-| Tests and verification artifacts | `/shiplight cover` and its producers |
+| `specs/NNN-feature-name/test-spec.md` | Test producer: what must be verified and at what declared priority |
+| `specs/NNN-feature-name/test-report.md` | Test producer: tests, commands, and observed results |
+| Tests and verification artifacts | Test producer |
 
-Never author or directly edit `test-spec.md`, `test-report.md`, repo-root
-`TESTING.md`, or tests. Orchestrate `/shiplight cover` to create or refresh its
-artifacts.
+The **test producer** is the testing skill the repository has adopted for
+these artifacts. When none is installed, it is the coding agent, run as a
+separate delegated step with the test producer's contract. Either way,
+`spec-project` itself never authors or directly edits `test-spec.md`,
+`test-report.md`, repo-root `TESTING.md`, or tests. Orchestrate the test
+producer to create or refresh its artifacts.
 
 ## Authority and Drift
 
@@ -51,7 +54,7 @@ When behavior changes, have the active feature-spec writer reconcile the whole
 `spec.md` into that current snapshot and obtain acceptance before changing the
 implementation. Do not satisfy this gate by appending the change request to the
 old spec. Then delegate implementation through the active mode and ask
-`/shiplight cover` to reconcile its testing contract and evidence. If product
+the test producer to reconcile its testing contract and evidence. If product
 intent is ambiguous or artifacts conflict materially, stop and ask the owner;
 never silently choose product semantics.
 
@@ -73,9 +76,10 @@ If `.specify/` exists but required commands or templates are missing, report a
 partial installation instead of guessing the mode or repairing it without a
 request. Never make Spec Kit adoption a prerequisite for portable work.
 
-Shiplight is optional during planning and implementation, but required to
-produce `test-spec.md`, tests, and `test-report.md`. If `/shiplight cover` is not
-installed when the evidence phase is requested, report that phase as
+A test producer is optional during planning and implementation, but required
+to produce `test-spec.md`, tests, and `test-report.md`. Report which test
+producer is in use. If neither a testing skill nor a coding agent can take the
+delegated step when the evidence phase is requested, report that phase as
 unavailable and provide the handoff; never take ownership of its files as a
 fallback.
 
@@ -182,7 +186,7 @@ Then run the selected feature through these gates:
    plan and tasks workflows. In portable mode, direct the coding agent through
    existing project conventions. Keep tasks traceable to accepted requirements.
 4. **Plan verification:** hand the accepted spec and declared priorities to
-   `/shiplight cover`. Ask it to create `test-spec.md` and tests before
+   the test producer. Ask it to create `test-spec.md` and tests before
    production changes when a regression-first or test-first sequence is
    practical. If it is not practical, record why and invoke it after the
    implementation exists.
@@ -191,11 +195,12 @@ Then run the selected feature through these gates:
    implementation of the accepted scope. Ask the relevant artifact writer to
    keep spec, plan, and tasks current as implementation facts emerge; ask the
    owner before changing product semantics.
-6. **Verify:** use `/shiplight verify` for relevant live UI/API behavior.
-7. **Complete verification:** invoke `/shiplight cover` to refresh the testing contract,
-   run the relevant verification methods, and write `test-report.md`. Optionally invoke
-   `/shiplight review` when the user requests review or the accepted plan calls
-   for it.
+6. **Verify:** use the project's live verification tooling (browser or API)
+   for relevant live UI/API behavior.
+7. **Complete verification:** invoke the test producer to refresh the testing
+   contract, run the relevant verification methods, and write `test-report.md`.
+   Optionally invoke a code review workflow when the user requests review or the
+   accepted plan calls for it.
 8. **Reconcile:** confirm `spec.md` states only the latest accepted behavior and
    can be understood without its history. Ask the relevant lower-level writer
    to resolve that and all other artifact drift before reporting completion;
@@ -209,7 +214,7 @@ Update accepted specs as current snapshots when product intent changes; remove
 replaced behavior rather than appending a history entry. For bugs, establish
 the root cause from concrete evidence, add a regression test through the
 appropriate producer when practical, and make the smallest fix. Run targeted
-verification and `/shiplight cover` for the affected scope.
+verification and the test producer for the affected scope.
 
 Do not create a feature ID or feature branch for routine maintenance.
 
@@ -230,7 +235,7 @@ Report each state separately:
   amendments; and `plan.md` and `tasks.md` are reconciled to it.
 - **Implementation complete:** code implements the accepted scope and relevant
   implementation checks pass.
-- **Evidence complete:** `/shiplight cover` produced a reconciled
+- **Evidence complete:** the test producer produced a reconciled
   `test-spec.md`, relevant verification methods passed, and `test-report.md`
   records the run.
 
@@ -246,17 +251,18 @@ risks explicitly rather than weakening the completion criteria.
   creates an ID, directory, pointer, or branch. Let `select` delegate authorized
   changes to the active mode.
 - Let `lifecycle` and `maintenance` orchestrate the active feature workflow and
-  `/shiplight cover`; do not bypass their artifact edit contracts.
+  the test producer; do not bypass their artifact edit contracts.
 - Require explicit requests for branch, commit, release, PR, merge, and Spec Kit
   installation operations.
 - Preserve unrelated changes in a dirty working tree.
 
 ## Route Narrow Requests
 
-- Route test creation, coverage assessment, or `test-spec.md` changes to
-  `/shiplight cover`.
-- Route browser/live verification only to `/shiplight verify`.
-- Route code or product review only to `/shiplight review`.
+- Route test creation, coverage assessment, or `test-spec.md` changes to the
+  test producer.
+- Route browser/live verification only to the project's live verification
+  tooling.
+- Route code or product review only to a code review workflow.
 
 ## Output
 

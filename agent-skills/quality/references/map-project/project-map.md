@@ -166,7 +166,7 @@ Recommended active-feature phases:
 - `plan`
 - `tasks`
 - `implement`
-- `/shiplight verify`
+- `verify`
 - `map-feature`
 - `assess`
 - `improve`

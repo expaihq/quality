@@ -13,7 +13,7 @@ import {
   parseObservationSourceProfiles,
   type ObservationSourceProfileSource
 } from "../observation-sources";
-import { parseQualityMaps, type QualityMapSource } from "@shiplightai/quality-map";
+import { parseQualityMaps, type QualityMapSource } from "@expaihq/quality-map";
 import { parseProjectMaps, type ProjectMapSource } from "../project-map";
 import { parseHumanSources } from "../sources/parse";
 import { invalidSavedViewFeatureDiagnostics } from "../views";

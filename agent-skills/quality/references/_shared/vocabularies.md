@@ -18,7 +18,7 @@ since they are discussed in context with their authoring rules. `structure_prove
 also vouches for the declared `priority` on each check.
 
 The session/result vocabularies (test type, result status, coverage status) are
-authored by `/shiplight cover` into `test-report.md`. `map-feature`
+authored by the test producer into `test-report.md`. `map-feature`
 reads them when constructing the map but does not author them.
 
 ## Runtime analysis — owned by tooling, never authored

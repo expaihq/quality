@@ -4,7 +4,7 @@
 // PR. These builders produce those instructions — the target (feature id, check id,
 // category, value) is named explicitly so the agent can act without more context.
 
-const SKILL = "Using the Shiplight `quality` skill";
+const SKILL = "Using the `quality` skill";
 
 /** Accept a gap on a check as tolerated risk (adds the category to `accepted_gaps`). */
 export function acceptRiskInstruction(input: {

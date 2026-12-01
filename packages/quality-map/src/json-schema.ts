@@ -37,7 +37,7 @@ import { GAP_CATEGORIES } from "./gap-categories";
 
 export type JsonSchema = Record<string, unknown>;
 
-const SCHEMA_ID = "https://shiplight.dev/schemas/quality-evidence/quality-map.schema.json";
+const SCHEMA_ID = "https://raw.githubusercontent.com/expaihq/quality/main/packages/quality-map/src/quality-map.schema.json";
 
 function ref(name: string): JsonSchema {
   return { $ref: `#/$defs/${name}` };
@@ -163,7 +163,7 @@ export function buildQualityMapJsonSchema(): JsonSchema {
     $schema: "https://json-schema.org/draft/2020-12/schema",
     $id: SCHEMA_ID,
     $comment:
-      "GENERATED from @shiplightai/quality-map buildQualityMapJsonSchema(). " +
+      "GENERATED from @expaihq/quality-map buildQualityMapJsonSchema(). " +
       "Do not edit by hand — run `pnpm generate:qc-schema` to regenerate.",
     title: "Quality Evidence Map",
     ...topLevel,

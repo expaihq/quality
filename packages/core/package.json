@@ -1,5 +1,5 @@
 {
-  "name": "@shiplightai/quality-core",
+  "name": "@expaihq/quality-core",
   "version": "0.3.1",
   "type": "module",
   "description": "Deterministic analysis engine for evidence-backed software quality maps.",
@@ -124,10 +124,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ShiplightAI/quality.git",
+    "url": "git+https://github.com/expaihq/quality.git",
     "directory": "packages/core"
   },
-  "author": "Shiplight",
+  "author": "expaihq",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -138,7 +138,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@shiplightai/quality-map": "workspace:^",
+    "@expaihq/quality-map": "workspace:^",
     "adm-zip": "0.5.16",
     "fast-xml-parser": "4.5.3",
     "yaml": "2.9.0",

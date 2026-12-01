@@ -3,7 +3,7 @@ import type {
   NormalizedExpectation,
   NormalizedQualityGraph,
   StructureProvenance
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 
 export type StructureConfidenceLevel = "HIGH" | "MEDIUM" | "LOW" | "UNSPECIFIED";
 

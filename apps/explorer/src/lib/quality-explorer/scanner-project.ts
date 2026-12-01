@@ -1,9 +1,9 @@
-import type { ScannerProject } from "@shiplightai/quality-ui";
+import type { ScannerProject } from "@expaihq/quality-ui";
 import { qualityProjectRoot } from "./project-root";
 
 export type { ScannerProject };
 
-// Host half of the project seam: `@shiplightai/quality-ui` owns the `ScannerProject` shape, each
+// Host half of the project seam: `@expaihq/quality-ui` owns the `ScannerProject` shape, each
 // host owns how it is resolved. Quality Explorer serves exactly one project — the root the server
 // was started with — so resolution is constant. Quality Center resolves a cookie + org membership
 // to a connected target instead.

@@ -49,7 +49,7 @@ describe("AnalyzeWorkflowModal", () => {
         >
           <AnalyzeWorkflowModal
             releaseId="release-1"
-            workflowUrl="https://github.com/ShiplightAI/store/actions/runs/42"
+            workflowUrl="https://github.com/ExampleOrg/store/actions/runs/42"
             components={["web"]}
           />
         </ReleaseUiHostProvider>

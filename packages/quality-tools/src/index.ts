@@ -15,7 +15,7 @@ export {
   type RecommendationProfileRecord,
   type RecommendationScope,
   type RankedRecommendationRecord
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 export {
   QUALITY_OBSERVATION_SCHEMA_VERSION,
   buildQualityObservationManifestJsonSchema,
@@ -28,7 +28,7 @@ export {
   type QualityObservationManifestRecord,
   type QualityObservationManifestRevision,
   type QualityObservationManifestRun
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 // The quality-map contract, re-exported so consumers use one published package for both the CLI
 // and the library: the validator (the authoritative contract), the schema emitter, and the
 // vocabulary. Bundled by tsup (noExternal), so no separate published package is needed.
@@ -46,5 +46,5 @@ export {
   type QualityMapDocument,
   type QualityMapSource,
   type QualityMapValidationResult
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 export * from "./commands/result";

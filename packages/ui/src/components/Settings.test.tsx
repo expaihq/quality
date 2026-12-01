@@ -5,7 +5,7 @@ import { MantineProvider } from "@mantine/core";
 import { cleanup, screen } from "@testing-library/react";
 import { render } from "../testing";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import type { ScanResult } from "@shiplightai/quality-core";
+import type { ScanResult } from "@expaihq/quality-core";
 import { Settings } from "./Settings";
 
 beforeAll(() => {
@@ -44,7 +44,7 @@ function makeResult(): ScanResult {
               transport: "github-actions",
               observationPath: "quality-observations.json",
               github: {
-                repo: "ShiplightAI/monots",
+                repo: "ExampleOrg/monots",
                 workflow: "publish-cli.yml",
                 artifactNames: ["junit"],
                 branch: "main"
@@ -76,7 +76,7 @@ describe("Settings — observation sources & sets (read-only, copy-to-agent)", (
     stubScan();
     render(
       <MantineProvider>
-        <Settings projectPath="/repo" projectKey="local:/repo" installedRepos={["ShiplightAI/monots"]} />
+        <Settings projectPath="/repo" projectKey="local:/repo" installedRepos={["ExampleOrg/monots"]} />
       </MantineProvider>
     );
 

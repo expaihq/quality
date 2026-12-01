@@ -1,4 +1,4 @@
-import type { NormalizedQualityGraphResult } from "@shiplightai/quality-map";
+import type { NormalizedQualityGraphResult } from "@expaihq/quality-map";
 import type { ScanResult } from "../discovery/types";
 import type { ProjectMapFeature } from "../project-map/types";
 import {

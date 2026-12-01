@@ -4,7 +4,7 @@ import {
   executeObservationSourceProfile,
   diagnosticGuidanceFor,
   type ObservationSourceProfile
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import { publishCliRunFixture } from "../fixtures/observations/github-actions";
 
@@ -39,7 +39,7 @@ const cliObservations = [
   },
   {
     path: "tests/examples/example-homepage.yaml.spec.ts",
-    test_case: "Release-gate smoke exports the Shiplight report bundle",
+    test_case: "Release-gate smoke exports the report bundle",
     status: "pass"
   }
 ] as const;
@@ -120,7 +120,7 @@ describe("observation source execution contract", () => {
           "test command passes variable overrides into fixture context"
         ],
         ["tests/examples/example-homepage.yaml.spec.ts", "Release-gate smoke renders the example homepage"],
-        ["tests/examples/example-homepage.yaml.spec.ts", "Release-gate smoke exports the Shiplight report bundle"]
+        ["tests/examples/example-homepage.yaml.spec.ts", "Release-gate smoke exports the report bundle"]
       ]);
     } finally {
       await fixture.cleanup();
@@ -136,7 +136,7 @@ describe("observation source execution contract", () => {
       requiredEnv: ["GITHUB_TOKEN"],
       sourceRefs: [],
       github: {
-        repo: "ShiplightAI/monots",
+        repo: "ExampleOrg/monots",
         workflow: "publish-cli.yml",
         artifactNames: ["release-diagnostics-*"]
       }
@@ -221,7 +221,7 @@ describe("observation source execution contract", () => {
       requiredEnv: ["GITHUB_TOKEN"],
       sourceRefs: [],
       github: {
-        repo: "ShiplightAI/monots",
+        repo: "ExampleOrg/monots",
         workflow: "publish-cli.yml",
         artifactNames: ["release-diagnostics-*"]
       }
@@ -261,7 +261,7 @@ describe("observation source execution contract", () => {
         "test command passes variable overrides into fixture context"
       ],
       ["tests/examples/example-homepage.yaml.spec.ts", "Release-gate smoke renders the example homepage"],
-      ["tests/examples/example-homepage.yaml.spec.ts", "Release-gate smoke exports the Shiplight report bundle"]
+      ["tests/examples/example-homepage.yaml.spec.ts", "Release-gate smoke exports the report bundle"]
     ]);
     expect(result.observations.every((observation) => observation.revision.commit === publishCliRunFixture.headSha)).toBe(
       true
@@ -278,7 +278,7 @@ describe("observation source execution contract", () => {
       conclusion: "success",
       created_at: "2026-06-08T12:00:00Z",
       updated_at: "2026-06-08T12:05:00Z",
-      html_url: "https://github.com/ShiplightAI/example/actions/runs/789"
+      html_url: "https://github.com/ExampleOrg/example/actions/runs/789"
     };
     const healthZip = zipBuffer({
       "quality-observations.json": manifest({
@@ -353,7 +353,7 @@ describe("observation source execution contract", () => {
       requiredEnv: ["GITHUB_TOKEN"],
       sourceRefs: [],
       github: {
-        repo: "ShiplightAI/example",
+        repo: "ExampleOrg/example",
         workflow: "release.yml",
         artifactNames: ["release-health", "release-gates"]
       }
@@ -386,7 +386,7 @@ describe("observation source execution contract", () => {
       conclusion: "failure",
       created_at: "2026-06-08T12:00:00Z",
       updated_at: "2026-06-08T12:05:00Z",
-      html_url: "https://github.com/ShiplightAI/example/actions/runs/791"
+      html_url: "https://github.com/ExampleOrg/example/actions/runs/791"
     };
     const gatesZip = zipBuffer({
       "quality-observations.json": manifest({
@@ -434,7 +434,7 @@ describe("observation source execution contract", () => {
       requiredEnv: ["GITHUB_TOKEN"],
       sourceRefs: [],
       github: {
-        repo: "ShiplightAI/example",
+        repo: "ExampleOrg/example",
         workflow: "ci.yml",
         artifactNames: ["quality-observations-tests", "quality-observations-size-gate"]
       }
@@ -463,7 +463,7 @@ describe("observation source execution contract", () => {
       conclusion: "success",
       created_at: "2026-06-08T12:00:00Z",
       updated_at: "2026-06-08T12:05:00Z",
-      html_url: "https://github.com/ShiplightAI/example/actions/runs/790"
+      html_url: "https://github.com/ExampleOrg/example/actions/runs/790"
     };
     const duplicateObservation = [
       {
@@ -533,7 +533,7 @@ describe("observation source execution contract", () => {
       requiredEnv: ["GITHUB_TOKEN"],
       sourceRefs: [],
       github: {
-        repo: "ShiplightAI/example",
+        repo: "ExampleOrg/example",
         workflow: "release.yml",
         artifactNames: ["release-health", "release-gates"]
       }
@@ -565,7 +565,7 @@ describe("observation source execution contract", () => {
       conclusion: "success",
       created_at: "2026-06-08T12:00:00Z",
       updated_at: "2026-06-08T12:05:00Z",
-      html_url: "https://github.com/ShiplightAI/example/actions/runs/790"
+      html_url: "https://github.com/ExampleOrg/example/actions/runs/790"
     };
     const firstZip = zipBuffer({
       "quality-observations.json": manifest({
@@ -626,7 +626,7 @@ describe("observation source execution contract", () => {
       requiredEnv: ["GITHUB_TOKEN"],
       sourceRefs: [],
       github: {
-        repo: "ShiplightAI/example",
+        repo: "ExampleOrg/example",
         workflow: "release.yml",
         artifactNames: ["release-*"]
       }
@@ -658,7 +658,7 @@ describe("observation source execution contract", () => {
       conclusion: "success",
       created_at: "2026-06-11T20:00:00Z",
       updated_at: "2026-06-11T20:05:00Z",
-      html_url: "https://github.com/ShiplightAI/example/actions/runs/456"
+      html_url: "https://github.com/ExampleOrg/example/actions/runs/456"
     };
     const artifactZip = zipBuffer({
       "release-records/promoted-release.txt": "no observations in this promote-only artifact"
@@ -704,7 +704,7 @@ describe("observation source execution contract", () => {
       requiredEnv: ["GITHUB_TOKEN"],
       sourceRefs: [],
       github: {
-        repo: "ShiplightAI/example",
+        repo: "ExampleOrg/example",
         workflow: "release.yml",
         artifactNames: ["qc-observations", "promoted-release-records"]
       }

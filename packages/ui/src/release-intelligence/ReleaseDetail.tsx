@@ -19,7 +19,7 @@ import {
 import {
   githubCommitUrl,
   type ReleaseDetailView,
-} from "@shiplightai/quality-core/release-intelligence";
+} from "@expaihq/quality-core/release-intelligence";
 import { useState } from "react";
 import { AnalysisAutoRefresh } from "./AnalysisAutoRefresh";
 import { AnalysisHealthSummary } from "./AnalysisHealth";

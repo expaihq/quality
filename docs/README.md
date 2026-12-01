@@ -1,6 +1,6 @@
-# Shiplight Quality guide
+# expaihq Quality guide
 
-Shiplight Quality helps people validate that expected behaviors represent
+expaihq Quality helps people validate that expected behaviors represent
 product intent, then connects those behaviors to verification methods and the
 evidence those methods produce. It shows what is covered, what is uncertain,
 what happened in the latest runs, and which decisions still need a person.

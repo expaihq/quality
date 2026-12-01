@@ -1,6 +1,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { scanProject } from "@shiplightai/quality-core";
+import { scanProject } from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 const fixtureRoot = path.resolve("tests/fixtures/quality-projects");
@@ -34,7 +34,7 @@ describe("observation source scan contract", () => {
     transport: "github-actions"
     observation_path: "quality-observations.json"
     github:
-      repo: "ShiplightAI/monots"
+      repo: "ExampleOrg/monots"
       workflow: "publish-cli.yml"
       artifact_names:
         - "qc-observations-cli"

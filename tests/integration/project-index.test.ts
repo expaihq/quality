@@ -6,8 +6,8 @@ import {
   buildOwnerView,
   buildProjectIndex,
   scanProject
-} from "@shiplightai/quality-core";
-import { parseQualityMaps } from "@shiplightai/quality-map";
+} from "@expaihq/quality-core";
+import { parseQualityMaps } from "@expaihq/quality-map";
 import { projectIndexScanResult } from "../fixtures/project-index/build-fixtures";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import { snapshotProjectFiles } from "../fixtures/quality-projects/file-snapshot";

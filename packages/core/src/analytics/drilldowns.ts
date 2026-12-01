@@ -2,7 +2,7 @@ import type {
   NormalizedExpectation,
   NormalizedQualityGraph,
   NormalizedResidualRisk
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import { structuredAttribution, unavailable } from "../evidence-view";
 import type { GapRecord } from "../gap-triage/types";
 import { isGateContext, proofTier } from "../quality-structure/assessment";

@@ -7,8 +7,8 @@ import {
   buildMarkdownFallbackBatch,
   parseTestReportMarkdown,
   scanProject
-} from "@shiplightai/quality-core";
-import { parseQualityMaps } from "@shiplightai/quality-map";
+} from "@expaihq/quality-core";
+import { parseQualityMaps } from "@expaihq/quality-map";
 import {
   buildLargeMarkdownSection,
   markdownArtifactSource

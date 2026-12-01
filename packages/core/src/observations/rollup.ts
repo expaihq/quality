@@ -1,4 +1,4 @@
-import type { NormalizedExpectation, NormalizedQualityGraph } from "@shiplightai/quality-map";
+import type { NormalizedExpectation, NormalizedQualityGraph } from "@expaihq/quality-map";
 import type { ScanResult } from "../discovery/types";
 import type {
   ObservationContextQualityRollup,

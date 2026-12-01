@@ -3,8 +3,8 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseQualityMaps } from "@shiplightai/quality-map";
-import { scanProject } from "@shiplightai/quality-core";
+import { parseQualityMaps } from "@expaihq/quality-map";
+import { scanProject } from "@expaihq/quality-core";
 import {
   buildLargeQualityMap,
   fixtureQualityMapSource

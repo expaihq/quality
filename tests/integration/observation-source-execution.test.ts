@@ -6,7 +6,7 @@ import {
   findObservationSourceProfile,
   scanProject,
   resolveObservations
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import { publishCliRunFixture } from "../fixtures/observations/github-actions";
 
@@ -29,7 +29,7 @@ describe("observation source execution integration", () => {
     transport: "github-actions"
     observation_path: "quality-observations.json"
     github:
-      repo: "ShiplightAI/monots"
+      repo: "ExampleOrg/monots"
       workflow: "publish-cli.yml"
       artifact_names:
         - "release-diagnostics-*"
@@ -39,10 +39,10 @@ describe("observation source execution integration", () => {
 `
       },
       {
-        relativePath: ".quality/evidence/002-shiplightai-cli/quality-map.yaml",
+        relativePath: ".quality/evidence/002-example-cli/quality-map.yaml",
         contents: `target:
-  id: "002-shiplightai-cli"
-  name: "shiplightai CLI"
+  id: "002-example-cli"
+  name: "example CLI"
   scope: "feature"
 expectations:
   - id: "release-cli-proof"

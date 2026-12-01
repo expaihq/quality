@@ -7,7 +7,7 @@ import type {
   ObservedState,
   TargetEvaluationSnapshot
 } from "./types";
-import type { NormalizedEvidenceEntry, NormalizedExpectation, NormalizedQualityGraph } from "@shiplightai/quality-map";
+import type { NormalizedEvidenceEntry, NormalizedExpectation, NormalizedQualityGraph } from "@expaihq/quality-map";
 
 export interface RuntimeImprovementRecommendation {
   readonly id: string;

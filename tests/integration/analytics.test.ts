@@ -1,14 +1,14 @@
 import { stat } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 import { describe, expect, it } from "vitest";
-import { buildAnalyticsView } from "@shiplightai/quality-core";
+import { buildAnalyticsView } from "@expaihq/quality-core";
 import {
   analyticsQualityMapSource,
   analyticsStructuredResult,
   buildLargeAnalyticsQualityMap
 } from "../fixtures/analytics/build-fixtures";
-import { parseQualityMaps } from "@shiplightai/quality-map";
-import { buildMarkdownFallbackBatch } from "@shiplightai/quality-core";
+import { parseQualityMaps } from "@expaihq/quality-map";
+import { buildMarkdownFallbackBatch } from "@expaihq/quality-core";
 import { projectIndexScanResult } from "../fixtures/project-index/build-fixtures";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 

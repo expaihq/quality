@@ -10,9 +10,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, ChevronRight, Copy, ExternalLink } from "lucide-react";
 import { Alert, Anchor, Badge, Button, Collapse, Group, Paper, Select, Stack, Text, TextInput, Title, Tooltip, UnstyledButton } from "@mantine/core";
-import type { EvaluatedEvidenceObservation, NormalizedEvidenceRef, ScanResult } from "@shiplightai/quality-core";
-import { buildProjectIndex } from "@shiplightai/quality-core/project-index";
-import { buildGapTriage, type GapRecord } from "@shiplightai/quality-core/gap-triage";
+import type { EvaluatedEvidenceObservation, NormalizedEvidenceRef, ScanResult } from "@expaihq/quality-core";
+import { buildProjectIndex } from "@expaihq/quality-core/project-index";
+import { buildGapTriage, type GapRecord } from "@expaihq/quality-core/gap-triage";
 import { canonicalFixPromptForGap } from "../lib/fix-prompt";
 import { gapExpectationLocalId, verificationChecks } from "../lib/gap-detail";
 import { CopyInstruction } from "./CopyInstruction";
@@ -120,7 +120,7 @@ function CopyFixPromptButton({
   );
 }
 
-// Derived from ScanResult so apps/web needn't depend on @shiplightai/quality-map directly.
+// Derived from ScanResult so apps/web needn't depend on @expaihq/quality-map directly.
 type QualityGraph = NonNullable<ScanResult["qualityMaps"]["results"][number]["graph"]>;
 type QualityCheck = QualityGraph["expectations"][number];
 

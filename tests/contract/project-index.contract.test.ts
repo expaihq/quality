@@ -5,8 +5,8 @@ import {
   buildProjectIndex,
   createTargetNavigationContext,
   detectSourceClassificationChanges
-} from "@shiplightai/quality-core";
-import { parseQualityMaps } from "@shiplightai/quality-map";
+} from "@expaihq/quality-core";
+import { parseQualityMaps } from "@expaihq/quality-map";
 import { markdownArtifactSource } from "../fixtures/markdown-fallback/build-fixtures";
 import { projectIndexScanResult } from "../fixtures/project-index/build-fixtures";
 

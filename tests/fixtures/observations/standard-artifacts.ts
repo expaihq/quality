@@ -68,7 +68,7 @@ export const cliExampleHomepagePlaywrightJsonFixture = JSON.stringify(
                     startTime: "2026-06-07T12:25:58.000Z",
                     attachments: [
                       {
-                        name: "shiplight-results",
+                        name: "e2e-results",
                         contentType: "application/json",
                         path: "test-results/2026-06-07T12-25-58-000/test-results.json"
                       }
@@ -79,7 +79,7 @@ export const cliExampleHomepagePlaywrightJsonFixture = JSON.stringify(
             ]
           },
           {
-            title: "Release-gate smoke exports the Shiplight report bundle",
+            title: "Release-gate smoke exports the report bundle",
             file: "tests/examples/example-homepage.yaml.spec.ts",
             tests: [
               {
@@ -94,7 +94,7 @@ export const cliExampleHomepagePlaywrightJsonFixture = JSON.stringify(
                       {
                         name: "report-data",
                         contentType: "application/json",
-                        path: "shiplight-report/2026-06-07T12-25-58-000/report-data.json"
+                        path: "test-report/2026-06-07T12-25-58-000/report-data.json"
                       }
                     ]
                   }

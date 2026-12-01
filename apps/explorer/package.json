@@ -1,5 +1,5 @@
 {
-  "name": "@shiplightai/quality-explorer",
+  "name": "@expaihq/quality-explorer",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,9 +12,9 @@
   "dependencies": {
     "@mantine/core": "^9.4.1",
     "@mantine/hooks": "^9.4.1",
-    "@shiplightai/quality-core": "workspace:*",
-    "@shiplightai/quality-map": "workspace:*",
-    "@shiplightai/quality-ui": "workspace:*",
+    "@expaihq/quality-core": "workspace:*",
+    "@expaihq/quality-map": "workspace:*",
+    "@expaihq/quality-ui": "workspace:*",
     "lucide-react": "^1.8.0",
     "next": "^16.2.10",
     "react": "^19.0.0",

@@ -1,18 +1,18 @@
-import type { GitHubActionsRunInput } from "@shiplightai/quality-core";
+import type { GitHubActionsRunInput } from "@expaihq/quality-core";
 
 // Trimmed from `gh run view --json databaseId,displayTitle,workflowName,headSha,...,jobs`
-// against ShiplightAI/monots release workflows on 2026-06-07 / 2026-06-06.
+// against a real monorepo release workflow on 2026-06-07 / 2026-06-06.
 
 export const publishCliRunFixture: GitHubActionsRunInput = {
   databaseId: 27092384832,
-  displayTitle: "Publish shiplightai CLI",
-  workflowName: "Publish shiplightai CLI",
+  displayTitle: "Publish example CLI",
+  workflowName: "Publish example CLI",
   headSha: "367a89353a3ab9cfebaf0c0a9f70dd86b89a741f",
   status: "completed",
   conclusion: "success",
   createdAt: "2026-06-07T12:20:03Z",
   updatedAt: "2026-06-07T12:27:04Z",
-  url: "https://github.com/ShiplightAI/monots/actions/runs/27092384832",
+  url: "https://github.com/ExampleOrg/monots/actions/runs/27092384832",
   jobs: [
     {
       name: "publish",
@@ -20,7 +20,7 @@ export const publishCliRunFixture: GitHubActionsRunInput = {
       conclusion: "success",
       startedAt: "2026-06-07T12:20:08Z",
       completedAt: "2026-06-07T12:27:03Z",
-      url: "https://github.com/ShiplightAI/monots/actions/runs/27092384832/job/79958214423",
+      url: "https://github.com/ExampleOrg/monots/actions/runs/27092384832/job/79958214423",
       steps: [
         {
           name: "Set up job",
@@ -69,14 +69,14 @@ export const publishCliRunFixture: GitHubActionsRunInput = {
 
 export const publishMcpRunFixture: GitHubActionsRunInput = {
   databaseId: 27055967858,
-  displayTitle: "Publish @shiplightai/mcp",
-  workflowName: "Publish @shiplightai/mcp",
+  displayTitle: "Publish @example/mcp",
+  workflowName: "Publish @example/mcp",
   headSha: "ad6e952bd4850620f31decbafeff9a0ffb40e0ff",
   status: "completed",
   conclusion: "success",
   createdAt: "2026-06-06T07:16:01Z",
   updatedAt: "2026-06-06T07:19:57Z",
-  url: "https://github.com/ShiplightAI/monots/actions/runs/27055967858",
+  url: "https://github.com/ExampleOrg/monots/actions/runs/27055967858",
   jobs: [
     {
       name: "publish",
@@ -84,7 +84,7 @@ export const publishMcpRunFixture: GitHubActionsRunInput = {
       conclusion: "success",
       startedAt: "2026-06-06T07:16:05Z",
       completedAt: "2026-06-06T07:19:56Z",
-      url: "https://github.com/ShiplightAI/monots/actions/runs/27055967858/job/79860324893",
+      url: "https://github.com/ExampleOrg/monots/actions/runs/27055967858/job/79860324893",
       steps: [
         {
           name: "Set up job",

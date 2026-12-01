@@ -1,7 +1,7 @@
 import type {
   NormalizedQualityGraph,
   QualityMapDiagnostic
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import type {
   FallbackCoverageRow,
   FallbackEvidenceHint,

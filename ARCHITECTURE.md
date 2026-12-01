@@ -1,6 +1,6 @@
 # Architecture
 
-Shiplight Quality separates the quality contract and deterministic engine from
+expaihq Quality separates the quality contract and deterministic engine from
 the environments used to present or populate it.
 
 ## Packages
@@ -9,7 +9,7 @@ the environments used to present or populate it.
 
 Owns the `.quality/evidence/*/quality-map.yaml` contract: parsing, validation,
 normalization, source locations, diagnostics, vocabularies, and generated JSON
-Schema. It has no dependency on the scanner, UI, agent skill, or Shiplight.
+Schema. It has no dependency on the scanner, UI, agent skill, or any test producer.
 
 ### `packages/core`
 
@@ -44,11 +44,12 @@ analysis, and gap triage. It invokes the installed `quality-tools` version for
 validation and scoring so the authoring and runtime contracts cannot drift.
 
 `agent-skills/spec-project` is the lower-level producer orchestrator above Spec
-Kit and Shiplight. It owns the PRD, feature breakdown, and project lifecycle;
+Kit and the project's test producers. It owns the PRD, feature breakdown, and project lifecycle;
 Spec Kit owns `spec.md`, `plan.md`, `tasks.md`, and its implementation workflow
 when that mode is active. In portable mode, the coding agent writes equivalent
-Markdown under `spec-project` orchestration. `/shiplight cover` owns
-`test-spec.md`, tests, and `test-report.md`. Quality may consume those outputs,
+Markdown under `spec-project` orchestration. A test producer (a testing
+skill or the implementing agent) owns `test-spec.md`, tests, and
+`test-report.md`. Quality may consume those outputs,
 but `spec-project` has no awareness of Quality and no dependency on the
 deterministic engine.
 

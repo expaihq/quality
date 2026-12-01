@@ -1,5 +1,5 @@
 import { Badge, Card, Group, Stack, Text, Timeline, Title } from "@mantine/core";
-import type { ReleaseAnalysisHistoryView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseAnalysisHistoryView } from "@expaihq/quality-core/release-intelligence";
 
 export function AnalysisHistory({
   detail,

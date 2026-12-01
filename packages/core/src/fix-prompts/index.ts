@@ -7,7 +7,7 @@ import {
   type NormalizedQualityGraph,
   type NormalizedQualityTarget,
   type NormalizedSourceReference
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import {
   deriveExpectationAssessment,
   evidenceForExpectation,

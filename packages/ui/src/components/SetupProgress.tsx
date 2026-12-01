@@ -5,7 +5,7 @@ import { useQcRoute } from "../host";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Anchor, Group, Paper, Stack, Text, Title } from "@mantine/core";
-import type { ScanResult } from "@shiplightai/quality-core";
+import type { ScanResult } from "@expaihq/quality-core";
 
 interface SetupProgressProps {
   readonly result?: ScanResult;

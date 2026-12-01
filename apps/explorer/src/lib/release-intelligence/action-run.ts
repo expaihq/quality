@@ -19,8 +19,8 @@ import {
   type ReleaseIssueView,
   type ReleaseWorkflowEvidence,
   type RepositoryFacts,
-} from "@shiplightai/quality-core/release-intelligence";
-import { compileReleaseFactsOp } from "@shiplightai/quality-core/release-intelligence/operations";
+} from "@expaihq/quality-core/release-intelligence";
+import { compileReleaseFactsOp } from "@expaihq/quality-core/release-intelligence/operations";
 import { qualityProjectRoot } from "@/lib/quality-explorer/project-root";
 
 const execFileAsync = promisify(execFile);

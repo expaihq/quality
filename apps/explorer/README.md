@@ -5,7 +5,7 @@ Local, read-only web UI for a repository's `.quality/` backbone.
 During development, select the repository at process startup:
 
 ```bash
-QUALITY_PROJECT_ROOT=/absolute/path/to/project pnpm --filter @shiplightai/quality-explorer dev
+QUALITY_PROJECT_ROOT=/absolute/path/to/project pnpm --filter @expaihq/quality-explorer dev
 ```
 
 To preview Release Intelligence against an exact GitHub Actions run, supply a
@@ -16,7 +16,7 @@ from the project's GitHub `origin` remote:
 GITHUB_TOKEN="$(gh auth token)" \
 QUALITY_PROJECT_ROOT=/absolute/path/to/project \
 RELEASE_ACTION_RUN=https://github.com/owner/repo/actions/runs/123 \
-pnpm --filter @shiplightai/quality-explorer dev
+pnpm --filter @expaihq/quality-explorer dev
 ```
 
 The numeric-ID form is equivalent:
@@ -25,7 +25,7 @@ The numeric-ID form is equivalent:
 GITHUB_TOKEN="$(gh auth token)" \
 QUALITY_PROJECT_ROOT=/absolute/path/to/project \
 RELEASE_ACTION_RUN_ID=123 \
-pnpm --filter @shiplightai/quality-explorer dev
+pnpm --filter @expaihq/quality-explorer dev
 ```
 
 Open <http://127.0.0.1:4173/release-intelligence>. The adapter resolves the run,

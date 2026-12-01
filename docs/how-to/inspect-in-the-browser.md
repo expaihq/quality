@@ -9,12 +9,12 @@ check.
 
 ## Start Quality Explorer
 
-From the Shiplight Quality repository, provide the absolute path of the project
+From the expaihq Quality repository, provide the absolute path of the project
 you want to inspect:
 
 ```bash
 QUALITY_PROJECT_ROOT=/absolute/path/to/your/project \
-  pnpm --filter @shiplightai/quality-explorer dev
+  pnpm --filter @expaihq/quality-explorer dev
 ```
 
 Then open <http://127.0.0.1:4173/quality-explorer>.

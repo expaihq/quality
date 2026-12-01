@@ -3,7 +3,7 @@
 import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { render, screen } from "@testing-library/react";
-import type { ReleaseAnalysisHistoryView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseAnalysisHistoryView } from "@expaihq/quality-core/release-intelligence";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { AnalysisHistory } from "./AnalysisHistory";
 

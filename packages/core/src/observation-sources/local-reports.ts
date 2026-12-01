@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createDiagnostic } from "../diagnostics/diagnostic";
 import type { ScanDiagnostic } from "../diagnostics/diagnostic";
-import { buildPlaywrightObservationBatch, buildShiplightObservationBatch } from "../observations";
+import { buildPlaywrightObservationBatch } from "../observations";
 import type { ObservationEvidenceRefInput } from "../observations";
 import type { HostObservationTransport, ObservationSourceProfile } from "./types";
 
@@ -41,14 +41,11 @@ import type { HostObservationTransport, ObservationSourceProfile } from "./types
  * `format` selects which report the run left behind:
  *
  *   playwright-json   Playwright's JSON reporter output.
- *   shiplight-report  A Shiplight YAML run's `report-data.json`, which keys its
- *                     results on the TRANSPILED spec; that adapter maps them
- *                     back to the `.test.yaml` source a quality map can pin.
  */
 
 export const LOCAL_REPORTS_PROVIDER = "local-reports";
 
-const SUPPORTED_FORMATS = new Set(["playwright-json", "shiplight-report"]);
+const SUPPORTED_FORMATS = new Set(["playwright-json"]);
 
 const REPORT_LABEL = "Test report";
 
@@ -245,15 +242,7 @@ export function createLocalReportsTransport(): HostObservationTransport {
     const revision = commit === undefined ? {} : { revision: { commit } };
     const report = reportRef(profile, projectRoot);
 
-    const built =
-      format === "shiplight-report"
-        ? buildShiplightObservationBatch({
-            report_json: reportJson,
-            source,
-            ...revision,
-            evidence_refs: report.refs
-          })
-        : buildPlaywrightObservationBatch({ report_json: reportJson, source, ...revision });
+    const built = buildPlaywrightObservationBatch({ report_json: reportJson, source, ...revision });
 
     const batch =
       built.batch === undefined || report.refs.length === 0

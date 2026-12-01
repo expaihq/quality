@@ -1,6 +1,6 @@
 import AdmZip from "adm-zip";
 import { describe, expect, it } from "vitest";
-import { executeObservationSet, type ObservationSet, type ObservationSourceProfile } from "@shiplightai/quality-core";
+import { executeObservationSet, type ObservationSet, type ObservationSourceProfile } from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 function zipBuffer(files: Record<string, string>): Buffer {
@@ -143,7 +143,7 @@ describe("observation set execution contract", () => {
         requiredEnv: ["GITHUB_TOKEN"],
         sourceRefs: [],
         github: {
-          repo: "ShiplightAI/monots",
+          repo: "ExampleOrg/monots",
           workflow: "publish-cli.yml",
           artifactNames: ["release-diagnostics-*"]
         }
@@ -156,7 +156,7 @@ describe("observation set execution contract", () => {
         requiredEnv: ["GITHUB_TOKEN"],
         sourceRefs: [],
         github: {
-          repo: "ShiplightAI/monots",
+          repo: "ExampleOrg/monots",
           workflow: "publish-mcp.yml",
           artifactNames: ["release-diagnostics-mcp*"]
         }
@@ -179,7 +179,7 @@ describe("observation set execution contract", () => {
       conclusion: "success",
       created_at: "2026-06-08T12:00:00Z",
       updated_at: "2026-06-08T12:05:00Z",
-      html_url: "https://github.com/ShiplightAI/monots/actions/runs/101"
+      html_url: "https://github.com/ExampleOrg/monots/actions/runs/101"
     };
     const mcpRun = {
       id: 201,
@@ -191,7 +191,7 @@ describe("observation set execution contract", () => {
       conclusion: "success",
       created_at: "2026-06-08T12:10:00Z",
       updated_at: "2026-06-08T12:15:00Z",
-      html_url: "https://github.com/ShiplightAI/monots/actions/runs/201"
+      html_url: "https://github.com/ExampleOrg/monots/actions/runs/201"
     };
 
     const cliZip = zipBuffer({

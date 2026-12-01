@@ -3,8 +3,8 @@
 import { AlertCircle, Clipboard, Info, TriangleAlert } from "lucide-react";
 import { Button } from "@mantine/core";
 import { useState } from "react";
-import type { ScanDiagnostic } from "@shiplightai/quality-core";
-import { diagnosticGuidanceFor } from "@shiplightai/quality-core/project-index";
+import type { ScanDiagnostic } from "@expaihq/quality-core";
+import { diagnosticGuidanceFor } from "@expaihq/quality-core/project-index";
 
 interface ScanDiagnosticsProps {
   readonly diagnostics: readonly ScanDiagnostic[];

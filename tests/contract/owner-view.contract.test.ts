@@ -3,7 +3,7 @@ import {
   buildOwnerView,
   createEvidenceDrilldownContext,
   groupOwnerExpectations
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { ownerFallbackResult, ownerStructuredResult } from "../fixtures/owner-view/build-fixtures";
 
 describe("owner view selectors", () => {

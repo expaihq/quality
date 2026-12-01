@@ -5,7 +5,7 @@ import {
   buildReleaseIssueFixPromptForView,
   githubSourceUrl,
   type ReleaseIssueEvidenceView,
-} from "@shiplightai/quality-core/release-intelligence";
+} from "@expaihq/quality-core/release-intelligence";
 import type { ReactNode } from "react";
 import { CopyFixPromptButton } from "./CopyFixPromptButton";
 import "./IssueEvidenceDrawer.css";

@@ -2,7 +2,7 @@ import type {
   NormalizedEvidenceEntry,
   NormalizedExpectation,
   NormalizedQualityGraph
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import { createDiagnostic } from "../diagnostics/diagnostic";
 import { countProblems } from "./ingest-helpers";
 import type { ScanResult } from "../discovery/types";

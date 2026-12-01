@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   findObservationSet,
   parseObservationSets
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 describe("observation set contract", () => {

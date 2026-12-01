@@ -2,9 +2,9 @@
 
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 
-// The host seam. `@shiplightai/quality-ui` renders the Quality presentation and nothing else: it
+// The host seam. `@expaihq/quality-ui` renders the Quality presentation and nothing else: it
 // knows no filesystem, no GitHub, no auth, no organizations. Everything that differs between the
-// two hosts — Quality Explorer (local, single-user) and Shiplight Quality Center (multi-tenant) —
+// two hosts — Quality Explorer (local, single-user) and a hosted Quality Center (multi-tenant) —
 // arrives through this context.
 //
 // It exists because both hosts previously hardcoded their own route and API prefixes into every

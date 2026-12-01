@@ -21,7 +21,7 @@ import type {
   QcSaveViewsResult,
   QcScanInput,
   QcScanResult,
-} from "@shiplightai/quality-core/operations";
+} from "@expaihq/quality-core/operations";
 
 // Sync state of a hosted target's worktree (spec 045 draft-preview-publish-refinement).
 // Drives the "behind by N" hint + Publish/Discard affordances. Mirrors the `qc serve`
@@ -44,7 +44,7 @@ export interface QcPublishResult {
 // The data operations the QC UI needs, behind one interface (spec 045). Two impls
 // sit behind it: LocalFsDataAccess (core ops over a local projectPath) and — slice 2 —
 // HostedVmDataAccess (HTTP client to `qc serve`). The op input/result types live with
-// the shared ops in @shiplightai/quality-core/operations.
+// the shared ops in @expaihq/quality-core/operations.
 export interface QcDataAccess {
   scan(input: QcScanInput): Promise<QcScanResult>;
   getRecommendations(input: QcRecommendationsInput): Promise<QcRecommendationsResult>;

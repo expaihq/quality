@@ -20,7 +20,7 @@ jobs:
   # there is nothing to shard.
   #
   # Every job builds first. The workspace packages resolve to their built output
-  # (`@shiplightai/quality-map` types, `@shiplightai/quality-core/dist/index.js`),
+  # (`@expaihq/quality-map` types, `@expaihq/quality-core/dist/index.js`),
   # so on a clean checkout typecheck reports 122 TS2307/TS7006 errors and the
   # suite dies on ERR_MODULE_NOT_FOUND without it. A dev machine hides this
   # because dist/ is left over from an earlier build.
@@ -125,14 +125,14 @@ jobs:
       # prepublishOnly enforces this again, but CI should catch growth on the PR
       # that introduces it rather than waiting for a maintainer to publish.
       - name: Check quality-tools package size
-        run: pnpm --filter @shiplightai/quality-tools check:size
+        run: pnpm --filter @expaihq/quality-tools check:size
 
       # The 1% size gate is otherwise only wired into quality-ui's
       # prepublishOnly, so a regression would surface at publish time rather
       # than on the PR that caused it. It needs the build output above.
       - name: Check published package size
         id: package-size
-        run: pnpm --filter @shiplightai/quality-ui check:size
+        run: pnpm --filter @expaihq/quality-ui check:size
 
       # Serializes the outcome the step above already produced — `outcome` is
       # read, never decided here. A real failure must still be published, so

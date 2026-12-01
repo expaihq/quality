@@ -1,4 +1,4 @@
-import { QcOperationError, isQcOperationError } from "@shiplightai/quality-core/operations";
+import { QcOperationError, isQcOperationError } from "@expaihq/quality-core/operations";
 import { localFsDataAccess } from "./local-fs";
 
 export async function getQcDataAccessForRequest() {
@@ -6,5 +6,5 @@ export async function getQcDataAccessForRequest() {
 }
 
 export { QcOperationError, isQcOperationError };
-export type { QcOperationError as QcOperationErrorType } from "@shiplightai/quality-core/operations";
+export type { QcOperationError as QcOperationErrorType } from "@expaihq/quality-core/operations";
 export type { QcDataAccess } from "./types";

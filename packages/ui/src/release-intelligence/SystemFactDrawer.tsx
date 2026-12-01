@@ -19,7 +19,7 @@ import {
   systemFactFindingPresentation,
   type ReleaseIssueEvidenceView,
   type ReleaseSystemFactFinding,
-} from "@shiplightai/quality-core/release-intelligence";
+} from "@expaihq/quality-core/release-intelligence";
 import type { ReactNode } from "react";
 import { systemFactLabel } from "./AnalysisHealth";
 import { CopyFixPromptButton } from "./CopyFixPromptButton";
@@ -88,7 +88,7 @@ export function SystemFactDrawer({
                 a reliable release decision.
               </Title>
               <Text size="sm" c="dimmed" lh={1.5}>
-                Shiplight could not fully analyze the inputs required for this check.
+                Quality could not fully analyze the inputs required for this check.
               </Text>
               {issue && fixPrompt && (
                 <Group mt="md"><CopyFixPromptButton prompt={fixPrompt} /></Group>
@@ -239,7 +239,7 @@ function ProblemDetails({
       {(finding.behaviorTitle || finding.featureName) && (
         <Stack gap={4}>
           <FieldLabel>
-            {finding.behaviorTitle ? "What Shiplight could not verify" : "Affected Feature"}
+            {finding.behaviorTitle ? "What Quality could not verify" : "Affected Feature"}
           </FieldLabel>
           <Text size="sm">{finding.behaviorTitle ?? finding.featureName}</Text>
           {finding.behaviorTitle && finding.featureName && (

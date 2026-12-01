@@ -223,7 +223,7 @@ expectations:
     source_type: "SOURCE"
     source_refs:
       - path: "AGENTS.md"
-        anchor: "packages/ui consumes public read models and must not import filesystem, GitHub, authentication, or Shiplight platform code"
+        anchor: "packages/ui consumes public read models and must not import filesystem, GitHub, authentication, or hosted platform code"
     category: "security"
     priority: "UNKNOWN"
     evidence:
@@ -319,5 +319,5 @@ expectations:
         type: "smoke"
         path: ".github/workflows/ci.yml"
         test_case: "Check published package size"
-        command: "pnpm --filter @shiplightai/quality-ui check:size"
+        command: "pnpm --filter @expaihq/quality-ui check:size"
         contexts: ["pr-ci"]

@@ -1,7 +1,7 @@
 "use client";
 
 import { Anchor, Badge, Group, Stack, Table, Text } from "@mantine/core";
-import { githubCommitUrl, type ReleaseListItemView } from "@shiplightai/quality-core/release-intelligence";
+import { githubCommitUrl, type ReleaseListItemView } from "@expaihq/quality-core/release-intelligence";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useReleaseRoute } from "./host";
 

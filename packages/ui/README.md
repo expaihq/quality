@@ -1,11 +1,11 @@
-# `@shiplightai/quality-ui`
+# `@expaihq/quality-ui`
 
-Shared React/Mantine presentation for Quality Explorer and Shiplight Quality
-Center.
+Shared React/Mantine presentation for Quality Explorer and hosted Quality
+Center apps.
 
 This package receives data through an injected read client. It must not depend
 on local filesystem access, GitHub credentials, authentication, organizations,
-billing, or other Shiplight platform services.
+billing, or other hosted platform services.
 
 ## Why it exists
 
@@ -23,9 +23,9 @@ The host owns auth, data access, and project resolution; this package owns
 everything rendered. Mount both providers once, in the route layout:
 
 ```tsx
-import { QcScanCacheProvider, QcUiHostProvider, type QcUiHost } from "@shiplightai/quality-ui";
+import { QcScanCacheProvider, QcUiHostProvider, type QcUiHost } from "@expaihq/quality-ui";
 import { setQcProjectAction } from "./_actions/project";
-import "@shiplightai/quality-ui/styles.css";
+import "@expaihq/quality-ui/styles.css";
 
 const host: QcUiHost = {
   routeBase: "/quality-explorer",      // page prefix, no trailing slash
@@ -60,7 +60,7 @@ is what stops a host from mounting the UI without wiring its prefixes.
 Release Intelligence uses the same composition-root pattern without importing
 platform authentication, database, GitHub, or queue code. The host serializes
 its records to the public read models from
-`@shiplightai/quality-core/release-intelligence`, then mounts the provider and
+`@expaihq/quality-core/release-intelligence`, then mounts the provider and
 shared presentation:
 
 ```tsx
@@ -70,8 +70,8 @@ import {
   ReleaseDetail,
   ReleaseRecordsTable,
   ReleaseUiHostProvider,
-} from "@shiplightai/quality-ui/release-intelligence";
-import "@shiplightai/quality-ui/release-intelligence.css";
+} from "@expaihq/quality-ui/release-intelligence";
+import "@expaihq/quality-ui/release-intelligence.css";
 
 <ReleaseUiHostProvider
   host={{
@@ -90,7 +90,7 @@ import "@shiplightai/quality-ui/release-intelligence.css";
 </ReleaseUiHostProvider>;
 ```
 
-The route and API prefixes are host-owned so Quality Explorer and Shiplight can
+The route and API prefixes are host-owned so Quality Explorer and a hosted app can
 mount the same UI under different paths. Rendering outside the provider fails
 fast, matching the Quality Center integration guard. Exception controls are
 disabled unless the host explicitly supplies human approval authority through
@@ -105,7 +105,7 @@ developing against the package:
 
 ```ts
 // next.config.ts
-transpilePackages: ["@shiplightai/quality-ui"]
+transpilePackages: ["@expaihq/quality-ui"]
 ```
 
 `@mantine/core`, `lucide-react`, `next`, `react`, and `react-dom` are peer

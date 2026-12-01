@@ -3,7 +3,7 @@ import {
   buildRecommendationExport,
   generateFixPrompts,
   type RecommendationFixPromptRecord
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { describe, expect, it } from "vitest";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import { unobservedViewTargetFiles } from "../fixtures/quality-tools/unobserved-view-target";
