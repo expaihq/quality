@@ -1,6 +1,6 @@
 {
   "name": "@expaihq/quality-tools",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "type": "module",
   "description": "Quality graph analysis and canonical workflow-observation tools.",
   "license": "MIT",
