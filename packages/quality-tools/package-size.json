@@ -1,10 +1,3 @@
 {
-  "maxIncreasePercent": 1,
-  "approvedIncrease": {
-    "version": "0.3.3",
-    "packedBytes": 46291,
-    "unpackedBytes": 168548,
-    "approvedBy": "Feng Qian",
-    "reason": "new features"
-  }
+  "maxIncreasePercent": 1
 }
