@@ -21,21 +21,28 @@ export default defineConfig({
     },
   },
   test: {
-    environment: "node",
-    // Component tests live in packages/ui alongside the components they cover; they need a DOM.
-    environmentMatchGlobs: [
-      ["apps/explorer/**/*.test.tsx", "jsdom"],
-      ["packages/ui/**/*.test.tsx", "jsdom"],
-    ],
-    // `.tsx` must be matched under packages/** too — without it the quality-ui component tests are
-    // silently uncollected (they moved there from apps/explorer) and the suite still reports green.
-    include: [
-      "packages/**/*.test.ts",
-      "packages/**/*.test.tsx",
-      "tests/**/*.test.ts",
-      "apps/**/*.test.ts",
-      "apps/**/*.test.tsx",
-    ],
     exclude: ["**/node_modules/**", "**/dist/**"],
+    // Two projects instead of environmentMatchGlobs, which Vitest 4 removed. Every `.tsx` test lives
+    // in packages/ui or apps/explorer and renders components, so it needs a DOM; `.ts` tests run in
+    // node. `.tsx` must be matched under packages/** — without it the quality-ui component tests are
+    // silently uncollected (they moved there from apps/explorer) and the suite still reports green.
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "node",
+          environment: "node",
+          include: ["packages/**/*.test.ts", "tests/**/*.test.ts", "apps/**/*.test.ts"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "dom",
+          environment: "jsdom",
+          include: ["packages/**/*.test.tsx", "apps/**/*.test.tsx"],
+        },
+      },
+    ],
   },
 });
