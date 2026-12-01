@@ -1,5 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { evaluatePackageSize } from "./package-size-policy.mjs";
+import { evaluatePackageSize, parseRegistryView } from "./package-size-policy.mjs";
+
+describe("npm view output for the published baseline", () => {
+  const release = {
+    version: "0.3.4",
+    "dist.tarball": "https://registry.npmjs.org/@expaihq/quality-tools/-/quality-tools-0.3.4.tgz",
+    "dist.unpackedSize": 167_398,
+    "dist.integrity": "sha512-abc=",
+    versions: ["0.3.3", "0.3.4"]
+  };
+
+  it("reads the plain object that npm 11 prints", () => {
+    expect(parseRegistryView(JSON.stringify(release))).toEqual(release);
+  });
+
+  // npm 12 wraps `npm view <pkg>@latest <fields> --json` in an array even when
+  // one version matches. Reading that array as an object found no version and
+  // failed the gate with "npm did not return the current published release".
+  it("reads the one-element array that npm 12 prints", () => {
+    expect(parseRegistryView(JSON.stringify([release]))).toEqual(release);
+  });
+
+  it("rejects an array that does not hold exactly one release", () => {
+    expect(() => parseRegistryView(JSON.stringify([]))).toThrow(/exactly one release/u);
+    expect(() => parseRegistryView(JSON.stringify([release, release]))).toThrow(
+      /exactly one release/u
+    );
+  });
+
+  it("rejects output that is not a release object", () => {
+    expect(() => parseRegistryView("null")).toThrow(/not a release object/u);
+    expect(() => parseRegistryView('"0.3.4"')).toThrow(/not a release object/u);
+  });
+});
 
 const baseline = {
   version: "0.3.2",

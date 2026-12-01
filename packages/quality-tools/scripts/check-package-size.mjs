@@ -13,7 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluatePackageSize } from "./package-size-policy.mjs";
+import { evaluatePackageSize, parseRegistryView } from "./package-size-policy.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const packageRoot = resolve(scriptDir, "..");
@@ -44,7 +44,7 @@ try {
 } catch (cause) {
   throw new Error(`Could not read the published ${packageName} baseline from npm.`, { cause });
 }
-const registry = JSON.parse(registryOutput);
+const registry = parseRegistryView(registryOutput);
 const baselineVersion = String(registry.version ?? "");
 const baselineTarball = String(registry["dist.tarball"] ?? "");
 const baselineUnpackedBytes = Number(registry["dist.unpackedSize"]);
