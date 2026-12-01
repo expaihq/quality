@@ -1,6 +1,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { scanProject } from "@shiplightai/quality-core";
+import { scanProject } from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 const fixtureRoot = path.resolve("tests/fixtures/quality-projects");

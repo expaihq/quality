@@ -22,7 +22,7 @@ export function buildQualityObservationManifestJsonSchema(): Record<string, unkn
   const nonEmptyString = { type: "string", minLength: 1 };
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema",
-    $id: "https://shiplight.dev/schemas/quality/quality-observations.schema.json",
+    $id: "https://raw.githubusercontent.com/expaihq/quality/main/packages/core/src/observations/quality-observations.schema.json",
     title: "Quality Observations",
     type: "object",
     additionalProperties: false,

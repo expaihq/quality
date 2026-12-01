@@ -1,4 +1,4 @@
-import { createDiagnostic, type DiagnosticCode, type ScanDiagnostic } from "@shiplightai/quality-core";
+import { createDiagnostic, type DiagnosticCode, type ScanDiagnostic } from "@expaihq/quality-core";
 import { NextResponse } from "next/server";
 
 export function problemResponse(

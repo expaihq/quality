@@ -8,7 +8,7 @@ import { CopyInstruction } from "./CopyInstruction";
 import { removeObservationSetInstruction } from "../lib/instructions";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Badge, Code, Group, Paper, Stack, Text, Title } from "@mantine/core";
-import type { ScanResult } from "@shiplightai/quality-core";
+import type { ScanResult } from "@expaihq/quality-core";
 
 type Profile = NonNullable<
   NonNullable<ScanResult["observationSourceProfiles"]["primary"]>["document"]
@@ -214,7 +214,7 @@ export function Settings({
             Add an observation set
           </Text>
           <Text size="sm" c="dimmed">
-            Observation sets are grouped with the Shiplight <Code>quality</Code> skill, not here. In your coding agent,
+            Observation sets are grouped with the <Code>quality</Code> skill, not here. In your coding agent,
             run <Code>/quality improve</Code> and describe the sources to review together — it writes{" "}
             <Code>.quality/config/observation-sets.yaml</Code> via a PR.
           </Text>

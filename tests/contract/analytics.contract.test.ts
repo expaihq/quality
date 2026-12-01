@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   applyAnalyticsFilters,
   buildAnalyticsView
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { analyticsStructuredResult } from "../fixtures/analytics/build-fixtures";
 
 const targetId = "complete/quality-map.yaml#target:analytics-target";

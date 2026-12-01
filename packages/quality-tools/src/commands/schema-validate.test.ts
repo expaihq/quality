@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { serializeQualityMapJsonSchema } from "@shiplightai/quality-map";
+import { serializeQualityMapJsonSchema } from "@expaihq/quality-map";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { runSchemaCommand } from "./schema";
 import { runValidateCommand } from "./validate";

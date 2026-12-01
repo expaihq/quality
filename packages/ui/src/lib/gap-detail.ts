@@ -1,4 +1,4 @@
-import type { GapRecord } from "@shiplightai/quality-core/gap-triage";
+import type { GapRecord } from "@expaihq/quality-core/gap-triage";
 
 // Pure gap-detail helpers used by the feature page's per-check Gaps block. Kept out of the
 // "use client" FeaturePage component so they can be unit-tested in isolation (spec 045).

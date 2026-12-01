@@ -2,7 +2,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildMarkdownFallbackBatch,
-  buildShiplightObservationBatch,
   buildTargetEvaluation,
   executeObservationSourceProfile,
   ingestObservationManifest,
@@ -11,8 +10,8 @@ import {
   resolveObservations,
   type HostObservationTransportRegistry,
   type ObservationSourceProfile
-} from "@shiplightai/quality-core";
-import { parseQualityMaps, type QualityMapSource } from "@shiplightai/quality-map";
+} from "@expaihq/quality-core";
+import { parseQualityMaps, type QualityMapSource } from "@expaihq/quality-map";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import { projectIndexScanResult } from "../fixtures/project-index/build-fixtures";
 
@@ -48,7 +47,7 @@ function manifest(observations: readonly Record<string, unknown>[]): string {
   });
 }
 
-const SHIPLIGHT_REF = "https://app.shiplight.ai/runs/8412?test=99231";
+const HOSTED_RUN_REF = "https://runs.example.com/runs/8412?test=99231";
 
 describe("observation run evidence contract", () => {
   it("carries an opaque artifact ref from the manifest onto the ingested observation", () => {
@@ -58,16 +57,16 @@ describe("observation run evidence contract", () => {
           path: "tests/checkout.yaml",
           test_case: "guest can pay",
           status: "pass",
-          artifacts: [{ ref: SHIPLIGHT_REF, label: "Shiplight run 8412" }]
+          artifacts: [{ ref: HOSTED_RUN_REF, label: "Hosted run 8412" }]
         }
       ]),
-      source: { id: "shiplight", kind: "host", label: "Shiplight" }
+      source: { id: "hosted-e2e", kind: "host", label: "Hosted e2e" }
     });
 
     expect(result.status).toBe("valid");
     expect(result.diagnostics).toEqual([]);
     expect(result.observations[0]?.evidenceRefs).toEqual([
-      { ref: SHIPLIGHT_REF, label: "Shiplight run 8412" }
+      { ref: HOSTED_RUN_REF, label: "Hosted run 8412" }
     ]);
   });
 
@@ -117,7 +116,7 @@ describe("observation run evidence contract", () => {
         {
           path: "tests/checkout.yaml",
           status: "pass",
-          artifacts: [{ ref: SHIPLIGHT_REF, kind: "video" }]
+          artifacts: [{ ref: HOSTED_RUN_REF, kind: "video" }]
         }
       ])
     );
@@ -142,26 +141,26 @@ describe("observation run evidence contract", () => {
         {
           path: "tests/checkout.yaml",
           status: "pass",
-          artifacts: [{ ref: SHIPLIGHT_REF, label: "Shiplight run 8412" }]
+          artifacts: [{ ref: HOSTED_RUN_REF, label: "Hosted run 8412" }]
         }
       ])
     );
 
     expect(parsed.status).toBe("valid");
     expect(parsed.document?.observations[0]?.artifacts).toEqual([
-      { ref: SHIPLIGHT_REF, label: "Shiplight run 8412" }
+      { ref: HOSTED_RUN_REF, label: "Hosted run 8412" }
     ]);
   });
 });
 
 function hostProfile(overrides: Partial<ObservationSourceProfile> = {}): ObservationSourceProfile {
   return {
-    id: "shiplight-e2e",
-    name: "Shiplight e2e runs",
+    id: "hosted-e2e",
+    name: "Hosted e2e runs",
     transport: "host",
     requiredEnv: [],
     sourceRefs: [],
-    host: { provider: "shiplight", options: { repo: "ShiplightAI/shipyard" } },
+    host: { provider: "hosted-e2e", options: { repo: "ExampleOrg/shipyard" } },
     ...overrides
   };
 }
@@ -169,7 +168,7 @@ function hostProfile(overrides: Partial<ObservationSourceProfile> = {}): Observa
 describe("host observation transport contract", () => {
   it("runs a registered host provider and normalizes what it returns", async () => {
     const hostTransports: HostObservationTransportRegistry = {
-      shiplight: async ({ profile, selection }) => ({
+      "hosted-e2e": async ({ profile, selection }) => ({
         batches: [
           {
             source: { id: profile.id, kind: "host", label: profile.name },
@@ -181,12 +180,12 @@ describe("host observation transport contract", () => {
                 test_case: "guest can pay",
                 status: "pass",
                 observed_at: "2026-08-27T10:00:00Z",
-                evidence_refs: [{ ref: SHIPLIGHT_REF, label: "Shiplight run 8412" }]
+                evidence_refs: [{ ref: HOSTED_RUN_REF, label: "Hosted run 8412" }]
               }
             ]
           }
         ],
-        selectedRun: { runId: 8412, runUrl: "https://app.shiplight.ai/runs/8412", commit: "abc123" }
+        selectedRun: { runId: 8412, runUrl: "https://runs.example.com/runs/8412", commit: "abc123" }
       })
     };
 
@@ -202,7 +201,7 @@ describe("host observation transport contract", () => {
     expect(result.selectedRun?.runId).toBe(8412);
     expect(result.observations).toHaveLength(1);
     expect(result.observations[0]?.evidenceRefs).toEqual([
-      { ref: SHIPLIGHT_REF, label: "Shiplight run 8412" }
+      { ref: HOSTED_RUN_REF, label: "Hosted run 8412" }
     ]);
   });
 
@@ -211,10 +210,10 @@ describe("host observation transport contract", () => {
     // that a file-based transport must pass, or it would become a second, softer
     // way into a score.
     const hostTransports: HostObservationTransportRegistry = {
-      shiplight: async () => ({
+      "hosted-e2e": async () => ({
         batches: [
           {
-            source: { id: "shiplight", kind: "host" },
+            source: { id: "hosted-e2e", kind: "host" },
             revision: { commit: "abc123" },
             observed_at: "2026-08-27T10:00:00Z",
             observations: [
@@ -244,7 +243,7 @@ describe("host observation transport contract", () => {
 
     expect(result.status).toBe("invalid");
     expect(result.observations).toEqual([]);
-    expect(result.diagnostics[0]?.message).toContain("shiplight");
+    expect(result.diagnostics[0]?.message).toContain("hosted-e2e");
     expect(result.diagnostics[0]?.message).toContain("some-other-host");
   });
 
@@ -260,14 +259,14 @@ describe("host observation transport contract", () => {
     const result = await executeObservationSourceProfile({
       profile: hostProfile(),
       hostTransports: {
-        shiplight: async () => {
-          throw new Error("shiplight API returned 503");
+        "hosted-e2e": async () => {
+          throw new Error("hosted-e2e API returned 503");
         }
       }
     });
 
     expect(result.status).toBe("invalid");
-    expect(result.diagnostics[0]?.message).toContain("shiplight API returned 503");
+    expect(result.diagnostics[0]?.message).toContain("hosted-e2e API returned 503");
   });
 
   it("parses a host profile from config without requiring an observation path", async () => {
@@ -275,14 +274,14 @@ describe("host observation transport contract", () => {
       {
         relativePath: ".quality/config/observation-sources.yaml",
         contents: `profiles:
-  - id: "shiplight-e2e"
-    name: "Shiplight e2e runs"
+  - id: "hosted-e2e"
+    name: "Hosted e2e runs"
     description: "Read YAML e2e results already reported to the platform."
     transport: "host"
     host:
-      provider: "shiplight"
+      provider: "hosted-e2e"
       options:
-        repo: "ShiplightAI/shipyard"
+        repo: "ExampleOrg/shipyard"
 `
       }
     ]);
@@ -299,10 +298,10 @@ describe("host observation transport contract", () => {
       expect(batch.primary?.status).toBe("parsed");
       expect(batch.primary?.document?.profiles[0]).toEqual(
         expect.objectContaining({
-          id: "shiplight-e2e",
+          id: "hosted-e2e",
           transport: "host",
           observationPath: undefined,
-          host: { provider: "shiplight", options: { repo: "ShiplightAI/shipyard" } }
+          host: { provider: "hosted-e2e", options: { repo: "ExampleOrg/shipyard" } }
         })
       );
     } finally {
@@ -315,12 +314,12 @@ describe("host observation transport contract", () => {
       {
         relativePath: ".quality/config/observation-sources.yaml",
         contents: `profiles:
-  - id: "shiplight-e2e"
-    name: "Shiplight e2e runs"
+  - id: "hosted-e2e"
+    name: "Hosted e2e runs"
     transport: "host"
     host:
       options:
-        repo: "ShiplightAI/shipyard"
+        repo: "ExampleOrg/shipyard"
 `
       }
     ]);
@@ -373,7 +372,7 @@ describe("host observation transport contract", () => {
 });
 
 describe("run evidence through resolution and evaluation", () => {
-  const agentPayloadRef = "https://app.shiplight.ai/runs/8412?test=99231";
+  const agentPayloadRef = "https://runs.example.com/runs/8412?test=99231";
 
   function resolvedFixture() {
     const ingested = ingestObservationManifest({
@@ -386,7 +385,7 @@ describe("run evidence through resolution and evaluation", () => {
             path: ".github/workflows/release-ci-runner.yml",
             test_case: "agent_payload",
             status: "pass",
-            artifacts: [{ ref: agentPayloadRef, label: "Shiplight run 8412" }]
+            artifacts: [{ ref: agentPayloadRef, label: "Hosted run 8412" }]
           },
           {
             path: ".github/workflows/release-ci-runner.yml",
@@ -407,7 +406,7 @@ describe("run evidence through resolution and evaluation", () => {
     expect(matched.length).toBeGreaterThan(0);
     const withRefs = matched.filter((row) => row.evidenceRefs.length > 0);
     expect(withRefs.map((row) => row.testCase)).toEqual(["agent_payload"]);
-    expect(withRefs[0]?.evidenceRefs).toEqual([{ ref: agentPayloadRef, label: "Shiplight run 8412" }]);
+    expect(withRefs[0]?.evidenceRefs).toEqual([{ ref: agentPayloadRef, label: "Hosted run 8412" }]);
   });
 
   it("leaves the audit row of an observation with no refs carrying an empty list", () => {
@@ -430,7 +429,7 @@ describe("run evidence through resolution and evaluation", () => {
     const agentPayload = evidence.find((entry) => entry.evidenceLocalId === "ci-runner-agent-payload");
     const imageInspect = evidence.find((entry) => entry.evidenceLocalId === "ci-runner-image-inspect");
 
-    expect(agentPayload?.evidenceRefs).toEqual([{ ref: agentPayloadRef, label: "Shiplight run 8412" }]);
+    expect(agentPayload?.evidenceRefs).toEqual([{ ref: agentPayloadRef, label: "Hosted run 8412" }]);
     expect(imageInspect?.evidenceRefs).toEqual([]);
   });
 
@@ -450,87 +449,5 @@ describe("run evidence through resolution and evaluation", () => {
 
     expect(unobserved.length).toBeGreaterThan(0);
     expect(unobserved.every((entry) => entry.evidenceRefs.length === 0)).toBe(true);
-  });
-});
-
-// A Shiplight YAML run transpiles to Playwright and reports the GENERATED spec.
-// That file is gitignored and absent from a fresh checkout, so a quality map
-// cannot honestly pin it — the adapter keys observations on the `.test.yaml`
-// source instead, inverting the transpiler's own naming rule.
-describe("shiplight report adapter", () => {
-  function report(tests: readonly Record<string, unknown>[]): string {
-    return JSON.stringify({ timestamp: "2026-08-28T10:00:00.000Z", tests });
-  }
-
-  it("keys an observation on the YAML source, not the transpiled spec", () => {
-    const built = buildShiplightObservationBatch({
-      report_json: report([
-        {
-          file: "tests/authed/home-analytics-hover-nav.yaml.spec.ts",
-          baseTitle: "Home cards and charts expose analytics hover navigation",
-          title: "@e2e @home Home cards and charts expose analytics hover navigation",
-          status: "passed",
-          endTime: "2026-08-28T09:59:00.000Z"
-        }
-      ])
-    });
-
-    expect(built.diagnostics).toEqual([]);
-    expect(built.batch?.observations?.[0]).toEqual(
-      expect.objectContaining({
-        test_file: "tests/authed/home-analytics-hover-nav.test.yaml",
-        // The bare YAML test name, not the tag-prefixed title: a map is authored
-        // against the YAML, and tags are prefixed rather than joined by the
-        // suite separator the resolver folds on, so the tagged form would miss.
-        test_case: "Home cards and charts expose analytics hover navigation",
-        status: "pass"
-      })
-    );
-  });
-
-  it("leaves a path that is not a transpiled spec untouched", () => {
-    const built = buildShiplightObservationBatch({
-      report_json: report([
-        { file: "tests/authed/auth.setup.ts", title: "signup new authed user", status: "passed" }
-      ])
-    });
-
-    expect(built.batch?.observations?.[0]?.test_file).toBe("tests/authed/auth.setup.ts");
-  });
-
-  it("carries the run evidence ref onto every observation", () => {
-    const built = buildShiplightObservationBatch({
-      report_json: report([
-        { file: "a.yaml.spec.ts", baseTitle: "a", status: "passed" },
-        { file: "b.yaml.spec.ts", baseTitle: "b", status: "failed" }
-      ]),
-      evidence_refs: [{ ref: "https://app.shiplight.ai/runs/8412", label: "Shiplight run 8412" }]
-    });
-
-    expect(built.batch?.observations?.map((o) => o.status)).toEqual(["pass", "fail"]);
-    for (const observation of built.batch?.observations ?? []) {
-      expect(observation.evidence_refs).toEqual([
-        { ref: "https://app.shiplight.ai/runs/8412", label: "Shiplight run 8412" }
-      ]);
-    }
-  });
-
-  it("skips a test with no usable file or status without losing the rest", () => {
-    const built = buildShiplightObservationBatch({
-      report_json: report([
-        { file: "a.yaml.spec.ts", baseTitle: "a", status: "nonsense" },
-        { file: "b.yaml.spec.ts", baseTitle: "b", status: "passed" }
-      ])
-    });
-
-    expect(built.batch?.observations).toHaveLength(1);
-    expect(built.diagnostics.map((entry) => entry.severity)).toEqual(["warning"]);
-  });
-
-  it("rejects a report with no tests array", () => {
-    const built = buildShiplightObservationBatch({ report_json: JSON.stringify({ timestamp: "x" }) });
-
-    expect(built.batch).toBeUndefined();
-    expect(built.diagnostics[0]?.severity).toBe("error");
   });
 });

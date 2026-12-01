@@ -1,6 +1,6 @@
 import type { ScanDiagnostic } from "../diagnostics/diagnostic";
 import type { ObservationSetParseBatch } from "../observation-sets/types";
-import type { QualityMapParseBatch } from "@shiplightai/quality-map";
+import type { QualityMapParseBatch } from "@expaihq/quality-map";
 import type { MarkdownFallbackBatch } from "../markdown-fallback/types";
 import type { ObservationSourceProfileParseBatch } from "../observation-sources/types";
 import type { ProjectMapParseBatch } from "../project-map/types";

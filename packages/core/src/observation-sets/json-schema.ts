@@ -15,7 +15,7 @@ function caseInsensitivePattern(value: string): string {
 export function buildObservationSetsJsonSchema(): Record<string, unknown> {
   return {
     $schema: "http://json-schema.org/draft-07/schema#",
-    $id: "https://shiplight.dev/schemas/quality/observation-sets.schema.json",
+    $id: "https://raw.githubusercontent.com/expaihq/quality/main/packages/core/src/observation-sets/observation-sets.schema.json",
     title: "Quality Observation Sets",
     type: "object",
     additionalProperties: false,

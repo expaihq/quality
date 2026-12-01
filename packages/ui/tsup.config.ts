@@ -3,7 +3,7 @@ import { defineConfig } from "tsup";
 // Build config for a React component library consumed by a bundler (Next), which is a different
 // shape from the other packages here:
 //
-// - `external` (not `noExternal`): @shiplightai/quality-core is a declared dependency, and Mantine/lucide/next/react are peers. Bundling any of them would ship a second
+// - `external` (not `noExternal`): @expaihq/quality-core is a declared dependency, and Mantine/lucide/next/react are peers. Bundling any of them would ship a second
 //   copy into every consumer — quality-tools does bundle them, but it is a standalone CLI.
 // - `banner: "use client"`: esbuild strips directives, and 19 of the 26 components carry
 //   "use client". Every public export is a client component or a hook, so the whole entry is a
@@ -35,7 +35,7 @@ export default defineConfig({
     "next",
     "@mantine/core",
     "lucide-react",
-    "@shiplightai/quality-core",
+    "@expaihq/quality-core",
   ],
   // `banner` does not survive code splitting and esbuild strips source directives when bundling, so
   // the directive is re-added per chunk after the build. See scripts/add-use-client.ts.

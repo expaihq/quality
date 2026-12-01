@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GAP_CATEGORIES, gapCategoryOrder, riskBadgeFor } from "@shiplightai/quality-core";
+import { GAP_CATEGORIES, gapCategoryOrder, riskBadgeFor } from "@expaihq/quality-core";
 
 describe("gap category vocabulary", () => {
   // `gapCategoryOrder` is typed `readonly GapCategory[]`, so an omission is not a type

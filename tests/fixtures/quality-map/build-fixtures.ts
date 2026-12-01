@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { QualityMapSource } from "@shiplightai/quality-map";
+import type { QualityMapSource } from "@expaihq/quality-map";
 
 export const qualityMapFixtureRoot = path.resolve("tests/fixtures/quality-map");
 

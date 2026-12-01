@@ -1,5 +1,5 @@
 import { Box } from "@mantine/core";
-import { ReleaseDetail } from "@shiplightai/quality-ui/release-intelligence";
+import { ReleaseDetail } from "@expaihq/quality-ui/release-intelligence";
 import type { ReleasePreviewModel } from "@/lib/release-intelligence/action-run";
 import classes from "./release-preview.module.css";
 

@@ -1,4 +1,4 @@
-import type { NormalizedQualityGraph } from "@shiplightai/quality-map";
+import type { NormalizedQualityGraph } from "@expaihq/quality-map";
 import type { BaselineComparison, MetricDrilldownRecord } from "./types";
 
 export function buildBaselineComparison(input: {

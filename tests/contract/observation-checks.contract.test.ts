@@ -5,8 +5,8 @@ import {
   ingestObservationManifest,
   OBSERVATION_SUITE_SEPARATOR,
   resolveObservations
-} from "@shiplightai/quality-core";
-import { parseQualityMaps, type QualityMapSource } from "@shiplightai/quality-map";
+} from "@expaihq/quality-core";
+import { parseQualityMaps, type QualityMapSource } from "@expaihq/quality-map";
 import { projectIndexScanResult } from "../fixtures/project-index/build-fixtures";
 
 const checksFixtureRoot = path.resolve("tests/fixtures/observations/checks");

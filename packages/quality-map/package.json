@@ -1,8 +1,8 @@
 {
-  "name": "@shiplightai/quality-map",
+  "name": "@expaihq/quality-map",
   "version": "0.2.0",
   "type": "module",
-  "description": "Schema, parser, validation, normalization, and diagnostics for Shiplight quality maps.",
+  "description": "Schema, parser, validation, normalization, and diagnostics for quality maps.",
   "license": "MIT",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -31,10 +31,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ShiplightAI/quality.git",
+    "url": "git+https://github.com/expaihq/quality.git",
     "directory": "packages/quality-map"
   },
-  "author": "Shiplight",
+  "author": "expaihq",
   "engines": {
     "node": ">=24.0.0"
   },

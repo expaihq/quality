@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compileReleaseFactsOp } from "@shiplightai/quality-core/release-intelligence/operations";
+import { compileReleaseFactsOp } from "@expaihq/quality-core/release-intelligence/operations";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 describe("release intelligence fact compilation", () => {
@@ -56,7 +56,7 @@ expectations:
     try {
       const result = await compileReleaseFactsOp({
         projectPath: fixture.root,
-        repository: "ShiplightAI/store",
+        repository: "ExampleOrg/store",
         commitSha: "a".repeat(40),
         workflowRunId: "42",
         analyzedWorkflowPath: ".github/workflows/release.yml",
@@ -92,7 +92,7 @@ expectations:
   it("rejects moving refs and invalid repository coordinates before scanning", async () => {
     const input = {
       projectPath: "/not-used",
-      repository: "ShiplightAI/store",
+      repository: "ExampleOrg/store",
       commitSha: "main",
       workflowRunId: "42",
       analyzedWorkflowPath: ".github/workflows/release.yml",

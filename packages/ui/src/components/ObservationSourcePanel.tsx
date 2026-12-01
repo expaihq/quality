@@ -14,7 +14,7 @@ import type {
   ObservationSourceProfileEnvStatus,
   ScanDiagnostic,
   TargetEvaluationSnapshot
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { Activity, CircleCheckBig, Clock3, ExternalLink, Play } from "lucide-react";
 import { GateLink } from "./GateLink";
 import { ScanDiagnostics } from "./ScanDiagnostics";

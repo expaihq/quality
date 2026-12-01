@@ -1,7 +1,7 @@
 "use client";
 
-import type { GapRecord } from "@shiplightai/quality-core/gap-triage";
-import type { DetailPanelRecord } from "@shiplightai/quality-core/workspace";
+import type { GapRecord } from "@expaihq/quality-core/gap-triage";
+import type { DetailPanelRecord } from "@expaihq/quality-core/workspace";
 
 interface FixPromptResponse {
   readonly prompt: string;

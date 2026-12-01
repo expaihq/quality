@@ -15,7 +15,7 @@ export default defineConfig({
   minify: true,
   splitting: true,
   sourcemap: false,
-  noExternal: ["@shiplightai/quality-core", "@shiplightai/quality-map"],
+  noExternal: ["@expaihq/quality-core", "@expaihq/quality-map"],
   external: ["adm-zip", "fast-xml-parser", "yaml"],
   // Ship the canonical quality-map JSON Schema as a resolvable package asset
   // (exports["./quality-map.schema.json"]) so editors / $ref consumers can read it without a

@@ -4,7 +4,7 @@ import { Anchor, Badge, Card, Stack, Table, Text, Title } from "@mantine/core";
 import {
   githubSourceUrl,
   type ReleaseEvidenceInputsView,
-} from "@shiplightai/quality-core/release-intelligence";
+} from "@expaihq/quality-core/release-intelligence";
 import { AnalysisHealth } from "./AnalysisHealth";
 
 export function RunsArtifacts({

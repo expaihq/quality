@@ -31,7 +31,7 @@ export interface ObservationArtifactInput {
 //
 // `ref` is OPAQUE. Quality records it and hands it back; it never parses it for
 // meaning, and no engine behaviour may branch on its contents. Interpretation
-// belongs to whoever configured the producer: a Shiplight run URL, a local
+// belongs to whoever configured the producer: a hosted test-run URL, a local
 // report path, and a CI artifact address are all the same thing here. The one
 // exception lives in the presentation layer, which links an absolute http(s)
 // ref directly rather than asking a host to resolve it.

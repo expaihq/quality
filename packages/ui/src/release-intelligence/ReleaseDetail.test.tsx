@@ -3,7 +3,7 @@
 import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import type { ReleaseDetailView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseDetailView } from "@expaihq/quality-core/release-intelligence";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ReleaseDetail } from "./ReleaseDetail";
 import { ReleaseUiHostProvider } from "./host";
@@ -32,12 +32,12 @@ beforeAll(() => {
 afterEach(() => cleanup());
 
 const detail: ReleaseDetailView = {
-  repository: "ShiplightAI/store",
+  repository: "ExampleOrg/store",
   release: {
     id: "release-1",
     commitSha: "a".repeat(40),
     workflowName: "Production release",
-    workflowUrl: "https://github.com/ShiplightAI/store/actions/runs/42",
+    workflowUrl: "https://github.com/ExampleOrg/store/actions/runs/42",
     workflowRunId: "42",
     environment: "production",
     components: ["web"],

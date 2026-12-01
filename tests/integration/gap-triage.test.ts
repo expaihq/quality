@@ -2,7 +2,7 @@ import { stat } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import {
   buildGapTriage
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import {
   gapQualityMapSource,
   gapStructuredResult

@@ -5,7 +5,7 @@ import { ActionIcon, Anchor, Badge, Code, Group, Paper, Stack, Text, Title } fro
 import { useMemo, useState } from "react";
 import { useQcApi, useQcHost } from "../host";
 import { evidenceRefDestination, evidenceRefHref } from "../lib/evidence-ref";
-import type { NormalizedEvidenceRef, ObservationResolutionAuditRow } from "@shiplightai/quality-core";
+import type { NormalizedEvidenceRef, ObservationResolutionAuditRow } from "@expaihq/quality-core";
 
 type MatchFilter = "all" | ObservationResolutionAuditRow["matchStatus"];
 

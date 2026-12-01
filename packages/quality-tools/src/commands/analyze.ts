@@ -7,7 +7,7 @@ import {
   LOCAL_REPORTS_PROVIDER,
   type BuildRecommendationExportInput,
   type RecommendationFixPromptRecord
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import {
   nonNegativeIntegerOption,
   optionValue,

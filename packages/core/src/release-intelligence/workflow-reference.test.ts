@@ -7,8 +7,8 @@ describe('parseWorkflowReference', () => {
   });
 
   it('accepts a GitHub workflow run URL pinned to an attempt', () => {
-    expect(parseWorkflowReference('https://github.com/ShiplightAI/shipyard/actions/runs/123/attempts/2')).toEqual({
-      owner: 'ShiplightAI', repo: 'shipyard', runId: '123', runAttempt: 2,
+    expect(parseWorkflowReference('https://github.com/ExampleOrg/shipyard/actions/runs/123/attempts/2')).toEqual({
+      owner: 'ExampleOrg', repo: 'shipyard', runId: '123', runAttempt: 2,
     });
   });
 

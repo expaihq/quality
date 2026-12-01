@@ -1,4 +1,4 @@
-import type { QualityMapParseBatch } from "@shiplightai/quality-map";
+import type { QualityMapParseBatch } from "@expaihq/quality-map";
 
 export type MarkdownArtifactType = "test_spec" | "test_report";
 

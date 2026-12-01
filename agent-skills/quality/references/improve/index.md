@@ -164,19 +164,19 @@ acquisition and resolution have been ruled out.
 - Schema-validate a feature map:
 
   ```bash
-  npx --yes @shiplightai/quality-tools@^0.3.0 validate <quality-map-path>
+  npx --yes @expaihq/quality-tools@^0.3.0 validate <quality-map-path>
   ```
 
 - Current quality-map schema:
 
   ```bash
-  npx --yes @shiplightai/quality-tools@^0.3.0 schema
+  npx --yes @expaihq/quality-tools@^0.3.0 schema
   ```
 
 - Schema-validate canonical observations:
 
   ```bash
-  npx --yes @shiplightai/quality-tools@^0.3.0 observations validate \
+  npx --yes @expaihq/quality-tools@^0.3.0 observations validate \
     <quality-observations.json>
   ```
 
@@ -315,21 +315,21 @@ Follow this sequence. Do not ask the user to choose a parser or config shape.
    - JUnit:
 
      ```bash
-     npx --yes @shiplightai/quality-tools@^0.3.0 observations from-junit \
+     npx --yes @expaihq/quality-tools@^0.3.0 observations from-junit \
        <report.xml> --output quality-observations.json
      ```
 
    - Playwright JSON:
 
      ```bash
-     npx --yes @shiplightai/quality-tools@^0.3.0 observations from-playwright \
+     npx --yes @expaihq/quality-tools@^0.3.0 observations from-playwright \
        <report.json> --output quality-observations.json
      ```
 
    - Smoke, health, telemetry, static, or manual gate:
 
      ```bash
-     npx --yes @shiplightai/quality-tools@^0.3.0 observations record \
+     npx --yes @expaihq/quality-tools@^0.3.0 observations record \
        --path <evidence.path> \
        --test-case <optional-evidence.test_case> \
        --status <pass|fail|error|skipped> \
@@ -343,7 +343,7 @@ Follow this sequence. Do not ask the user to choose a parser or config shape.
      each command to a separate shard and merge them:
 
      ```bash
-     npx --yes @shiplightai/quality-tools@^0.3.0 observations merge \
+     npx --yes @expaihq/quality-tools@^0.3.0 observations merge \
        <shard...> --output quality-observations.json
      ```
 
@@ -354,7 +354,7 @@ Follow this sequence. Do not ask the user to choose a parser or config shape.
 4. **Schema-validate before upload.**
 
    ```bash
-   npx --yes @shiplightai/quality-tools@^0.3.0 observations validate \
+   npx --yes @expaihq/quality-tools@^0.3.0 observations validate \
      quality-observations.json
    ```
    Compare the canonical observations with every mapped identity they are meant
@@ -412,7 +412,7 @@ than pretending the workflow is observed.
 For agent-ready evidence-gap prompts:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 fix-prompts \
+npx --yes @expaihq/quality-tools@^0.3.0 fix-prompts \
   --project-path <repo-root> \
   --output .quality/fix-prompts.md
 ```

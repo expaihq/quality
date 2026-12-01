@@ -1,7 +1,7 @@
-// Import from the leaf subpath, NOT the "@shiplightai/quality-map" barrel: the barrel re-exports
+// Import from the leaf subpath, NOT the "@expaihq/quality-map" barrel: the barrel re-exports
 // parse.ts (node:fs), which Turbopack would then drag into the browser bundle of any client component
 // that reaches /gap-triage (e.g. FeaturePage) — a build break. gap-categories.ts is a pure const.
-import { GAP_CATEGORIES, type GapCategory } from "@shiplightai/quality-map/gap-categories";
+import { GAP_CATEGORIES, type GapCategory } from "@expaihq/quality-map/gap-categories";
 import type { ScanResult } from "../discovery/types";
 import type {
   EvidenceDiagnostic,
@@ -15,7 +15,7 @@ import type {
 
 export type GapTriageState = "ready" | "missingTarget" | "directOpen" | "empty";
 
-// The canonical gap categories now live in @shiplightai/quality-map (the dep-light contract
+// The canonical gap categories now live in @expaihq/quality-map (the dep-light contract
 // package that also owns the field vocabulary + schema emitter), so the runtime list, the type,
 // and the emitted JSON Schema share one home. Re-exported here unchanged so the many
 // `.../gap-triage` importers and `GapCategory` sites stay put. (Score-driving categories:

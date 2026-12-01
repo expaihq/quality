@@ -1,12 +1,12 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildMarkdownFallbackBatch, buildOwnerView, buildProjectIndex, buildWorkspace } from "@shiplightai/quality-core";
+import { buildMarkdownFallbackBatch, buildOwnerView, buildProjectIndex, buildWorkspace } from "@expaihq/quality-core";
 import {
   normalizeQualityMap,
   parseQualityMaps,
   validateQualityMap,
   type ParsedQualityMap
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import { projectIndexScanResult } from "../fixtures/project-index/build-fixtures";
 
 function provenanceQualityMaps() {

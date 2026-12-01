@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { generateFixPrompts } from "@shiplightai/quality-core";
+import { generateFixPrompts } from "@expaihq/quality-core";
 import {
   nonNegativeIntegerOption,
   optionValue,

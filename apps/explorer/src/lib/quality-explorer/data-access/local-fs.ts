@@ -6,11 +6,11 @@ import {
   QcOperationError,
   readMarkdownArtifactOp,
   scanOp,
-} from "@shiplightai/quality-core/operations";
+} from "@expaihq/quality-core/operations";
 import {
   createLocalReportsTransport,
   LOCAL_REPORTS_PROVIDER,
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import type { QcDataAccess } from "./types";
 import { qualityProjectRoot } from "../project-root";
 

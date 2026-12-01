@@ -5,7 +5,7 @@ import {
   parseQualityMap,
   parseQualityMaps,
   validateQualityMap
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import { fixtureQualityMapSource } from "../fixtures/quality-map/build-fixtures";
 
 describe("quality-map package contract", () => {

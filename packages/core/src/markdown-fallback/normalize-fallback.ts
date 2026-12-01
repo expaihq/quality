@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { NormalizedQualityGraphResult } from "@shiplightai/quality-map";
+import type { NormalizedQualityGraphResult } from "@expaihq/quality-map";
 import { parseTestReportMarkdown } from "./parse-report";
 import { parseTestSpecMarkdown } from "./parse-spec";
 import type {

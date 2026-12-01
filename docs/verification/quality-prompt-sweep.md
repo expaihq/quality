@@ -3,7 +3,7 @@
 Date: 2026-08-07
 Target: `screen-recorder`
 Claude Code: 2.1.224, `sonnet` alias
-Quality CLI: `@shiplightai/quality-tools@^0.3.0`
+Quality CLI: `@expaihq/quality-tools@^0.3.0`
 
 ## Scope and baseline
 
@@ -17,7 +17,7 @@ used.
 The pinned Quality CLI gate passed directly:
 
 ```text
-npx --yes @shiplightai/quality-tools@^0.3.0 observations --help
+npx --yes @expaihq/quality-tools@^0.3.0 observations --help
 ```
 
 The target was restored to its clean baseline after each run. Generated graphs
@@ -39,7 +39,7 @@ were kept in the sweep's temporary archive for inspection.
   including `--allowedTools`, `--strict-mcp-config`, and stream output.
 - The effective permission set was explicit and narrow: `Read`, `Glob`, `Grep`,
   `Edit`, `Write`, selected read-only Git/search commands, and
-  `Bash(npx --yes @shiplightai/quality-tools@^0.3.0 *)` where validation required
+  `Bash(npx --yes @expaihq/quality-tools@^0.3.0 *)` where validation required
   the published CLI.
 
 ## Results
@@ -50,7 +50,7 @@ were kept in the sweep's temporary archive for inspection.
 | Command explanation | `/quality help start` | New | **Pass.** Explained graph layers, files, human gates, and when to use another command. |
 | Bootstrap | `/quality start` | New | **Pass.** With scoped permissions and streamed Sonnet output, completed in about 8.6 minutes and wrote `.quality/project-map.yaml` plus the `001-extension-capture-core` map. It reported real evidence gaps and did not invent scores. |
 | Persisted status | `/quality status` | Fresh | **Pass.** Re-read the generated graph, reported unmapped features and unknown scores, and recommended the next real feature. |
-| Real feature mapping | `/quality map-feature 002-recorder-session-upload` | Fresh | **Pass after permission fix.** The first run stopped at the validator gate because `npx` was not allowed; the retry with the narrow `Bash(npx --yes @shiplightai/quality-tools@^0.3.0 *)` scope completed in about 4.8 minutes and wrote the map. |
+| Real feature mapping | `/quality map-feature 002-recorder-session-upload` | Fresh | **Pass after permission fix.** The first run stopped at the validator gate because `npx` was not allowed; the retry with the narrow `Bash(npx --yes @expaihq/quality-tools@^0.3.0 *)` scope completed in about 4.8 minutes and wrote the map. |
 | Assessment without observations | `/quality assess` | Fresh | **Pass at the time; now superseded.** It refused to manufacture four scores and explained that `.quality/config/` and an observation set must be created by `/quality improve`. See the note below. |
 
 The last row recorded a defect as a pass. `analyze` rejected the command without

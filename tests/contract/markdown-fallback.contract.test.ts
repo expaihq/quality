@@ -7,8 +7,8 @@ import {
   buildMarkdownFallbackTargets,
   parseTestReportMarkdown,
   parseTestSpecMarkdown
-} from "@shiplightai/quality-core";
-import { parseQualityMaps } from "@shiplightai/quality-map";
+} from "@expaihq/quality-core";
+import { parseQualityMaps } from "@expaihq/quality-map";
 import { markdownArtifactSource } from "../fixtures/markdown-fallback/build-fixtures";
 
 describe("Markdown fallback contract", () => {

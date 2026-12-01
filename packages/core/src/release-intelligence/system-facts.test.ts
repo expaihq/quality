@@ -31,16 +31,16 @@ describe('buildReleaseSystemFacts', () => {
           code: 'MISSING_EVIDENCE_FILE',
           message:
             'Evidence path apps/cli/tests/integration/standalone-export.test.ts referenced by ev-standalone-export-logic does not exist in the scanned repo.',
-          affectedPath: '.quality/evidence/002-shiplightai-cli/quality-map.yaml',
+          affectedPath: '.quality/evidence/002-example-cli/quality-map.yaml',
         },
       ],
       features: [
         {
-          key: 'feature:002-shiplightai-cli',
-          name: 'shiplightai CLI & Playwright Library',
+          key: 'feature:002-example-cli',
+          name: 'example CLI & Playwright Library',
           sourceRefs: [
             {
-              path: '.quality/evidence/002-shiplightai-cli/quality-map.yaml',
+              path: '.quality/evidence/002-example-cli/quality-map.yaml',
               label: 'Quality map',
             },
           ],
@@ -70,12 +70,12 @@ describe('buildReleaseSystemFacts', () => {
         findings: [
           expect.objectContaining({
             code: 'MISSING_EVIDENCE_FILE',
-            featureKey: 'feature:002-shiplightai-cli',
-            featureName: 'shiplightai CLI & Playwright Library',
+            featureKey: 'feature:002-example-cli',
+            featureName: 'example CLI & Playwright Library',
             behaviorKey: 'behavior:exp-transpile',
             behaviorTitle: 'YAML tests transpile to correct Playwright spec files',
             evidenceKey: 'ev-standalone-export-logic',
-            declarationPath: '.quality/evidence/002-shiplightai-cli/quality-map.yaml',
+            declarationPath: '.quality/evidence/002-example-cli/quality-map.yaml',
             affectedPath: 'apps/cli/tests/integration/standalone-export.test.ts',
             remediation:
               'Update the evidence declaration to reference an existing repository file, restore the missing file, or remove the declaration if it no longer applies. Then re-run the analysis.',

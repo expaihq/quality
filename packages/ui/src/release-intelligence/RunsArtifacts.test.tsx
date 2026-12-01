@@ -3,7 +3,7 @@
 import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { render, screen } from "@testing-library/react";
-import type { ReleaseEvidenceInputsView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseEvidenceInputsView } from "@expaihq/quality-core/release-intelligence";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { RunsArtifacts } from "./RunsArtifacts";
 
@@ -25,7 +25,7 @@ beforeAll(() => {
 
 const commitSha = "a".repeat(40);
 const detail: ReleaseEvidenceInputsView = {
-  repository: "ShiplightAI/store",
+  repository: "ExampleOrg/store",
   release: { commitSha },
   systemFacts: [],
   evidence: [
@@ -70,7 +70,7 @@ describe("RunsArtifacts", () => {
 
     expect(screen.getByRole("link", { name: "Checkout contract" })).toHaveAttribute(
       "href",
-      `https://github.com/ShiplightAI/store/blob/${commitSha}/reports/contract.json#L4`,
+      `https://github.com/ExampleOrg/store/blob/${commitSha}/reports/contract.json#L4`,
     );
     expect(screen.queryByRole("link", { name: "Stored artifact metadata" })).toBeNull();
   });

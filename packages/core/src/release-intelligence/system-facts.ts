@@ -196,7 +196,7 @@ export function systemFactFindingPresentation(
     return {
       title: 'Workflow evidence exceeded the collection limit',
       explanation:
-        'The workflow returned more evidence inputs than Shiplight could safely retain for this analysis.',
+        'The workflow returned more evidence inputs than Quality could safely retain for this analysis.',
       recommendedAction: finding.remediation,
     };
   }

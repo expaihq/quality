@@ -2,7 +2,7 @@
 
 import { PanelRightOpen } from "lucide-react";
 import { Button } from "@mantine/core";
-import type { SavedQcView } from "@shiplightai/quality-core";
+import type { SavedQcView } from "@expaihq/quality-core";
 import { HelpTooltip } from "./HelpTooltip";
 import type { GenerateRecommendationsResponse } from "../lib/ranked-recommendations";
 

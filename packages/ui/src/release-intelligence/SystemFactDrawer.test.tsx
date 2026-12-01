@@ -3,7 +3,7 @@
 import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { render, screen } from "@testing-library/react";
-import type { ReleaseIssueEvidenceView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseIssueEvidenceView } from "@expaihq/quality-core/release-intelligence";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { SystemFactDrawer } from "./SystemFactDrawer";
 
@@ -25,7 +25,7 @@ beforeAll(() => {
 
 const commitSha = "d".repeat(40);
 const base: Omit<ReleaseIssueEvidenceView, "systemFacts" | "issues" | "rules"> = {
-  repository: "ShiplightAI/store",
+  repository: "ExampleOrg/store",
   release: { commitSha },
   features: [],
   behaviors: [],
@@ -89,7 +89,7 @@ describe("SystemFactDrawer", () => {
       }),
     ).toHaveAttribute(
       "href",
-      `https://github.com/ShiplightAI/store/blob/${commitSha}/.quality/evidence/api/quality-map.yaml#L32`,
+      `https://github.com/ExampleOrg/store/blob/${commitSha}/.quality/evidence/api/quality-map.yaml#L32`,
     );
   });
 

@@ -4,7 +4,7 @@ import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import type { ReleaseAnalysisHealthView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseAnalysisHealthView } from "@expaihq/quality-core/release-intelligence";
 import { AnalysisHealth, AnalysisHealthSummary } from "./AnalysisHealth";
 
 beforeAll(() => {

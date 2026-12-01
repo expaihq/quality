@@ -182,7 +182,7 @@ describe("quality tools analyze command", () => {
   it("runs the built CLI from a target workspace without a source command runner", async () => {
     execFileSync(
       "pnpm",
-      ["--filter", "@shiplightai/quality-tools", "build"],
+      ["--filter", "@expaihq/quality-tools", "build"],
       {
         cwd: path.resolve("."),
         encoding: "utf8",

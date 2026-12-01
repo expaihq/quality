@@ -10,7 +10,7 @@ Use it when you want an agent to:
 - specify, plan, implement, and verify one feature end to end;
 - update an existing feature without creating a duplicate feature spec;
 - coordinate GitHub Spec Kit when the repository already uses it; or
-- hand completed work to Shiplight for tests and durable testing evidence.
+- hand completed work to a test producer for tests and durable testing evidence.
 
 It is an orchestration skill, not a standalone CLI. You invoke it through a
 coding agent after installing the skill.
@@ -56,15 +56,16 @@ Install the skill from this repository with the
 [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add ShiplightAI/quality/agent-skills --skill spec-project --all -y
+npx skills add expaihq/quality/agent-skills --skill spec-project --all -y
 ```
 
 Then invoke the installed skill from your coding agent.
 
 The default workflow uses portable Markdown and requires no other
-specification tool. GitHub Spec Kit is optional. Shiplight is required only
-when you ask the workflow to produce tests, `test-spec.md`, and
-`test-report.md`.
+specification tool. GitHub Spec Kit is optional. A test producer (a testing
+skill the repository has adopted, or the coding agent run as a separate step)
+is required only when you ask the workflow to produce tests, `test-spec.md`,
+and `test-report.md`.
 
 ## Quick start
 
@@ -149,12 +150,12 @@ feature spec.
 | `specs/NNN-feature-name/spec.md` | Spec Kit in Spec Kit mode; the coding agent in portable mode |
 | `specs/NNN-feature-name/plan.md` | Spec Kit in Spec Kit mode; the coding agent in portable mode |
 | `specs/NNN-feature-name/tasks.md` | Spec Kit in Spec Kit mode; the coding agent in portable mode |
-| `specs/NNN-feature-name/test-spec.md` | `/shiplight cover` |
-| Tests and verification artifacts | `/shiplight cover` and the relevant test producers |
-| `specs/NNN-feature-name/test-report.md` | `/shiplight cover` |
+| `specs/NNN-feature-name/test-spec.md` | The test producer |
+| Tests and verification artifacts | The test producer |
+| `specs/NNN-feature-name/test-report.md` | The test producer |
 
-`spec-project` never writes Shiplight-owned testing artifacts itself. If the
-Shiplight skill is unavailable, specification and implementation can continue,
+`spec-project` never writes testing artifacts itself. If no test producer is
+available, specification and implementation can continue,
 but the evidence phase remains incomplete and the agent reports the required
 handoff.
 
@@ -165,7 +166,7 @@ handoff.
   `plan.md` and `tasks.md` agree with it.
 - **Implementation complete:** the code implements that accepted scope and the
   relevant implementation checks pass.
-- **Evidence complete:** `/shiplight cover` has reconciled `test-spec.md`, run
+- **Evidence complete:** the test producer has reconciled `test-spec.md`, run
   the relevant verification methods, and recorded them in `test-report.md`.
 
 For a full lifecycle request, the feature is not done until all three states

@@ -2,7 +2,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   getRecommendationsOp
-} from "@shiplightai/quality-core/operations";
+} from "@expaihq/quality-core/operations";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 describe("saved recommendations read contract", () => {

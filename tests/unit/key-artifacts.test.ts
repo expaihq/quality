@@ -4,7 +4,7 @@ import {
   keyArtifactRank,
   keyArtifactRole,
   type KeyArtifactRole
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 
 describe("keyArtifactRole", () => {
   it("classifies the feature spec, PRD, README, roadmap, test spec, and test report as key artifacts", () => {

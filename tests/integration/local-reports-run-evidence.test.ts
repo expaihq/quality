@@ -10,7 +10,7 @@ import {
   resolveObservations,
   scanProject,
   type ObservationSourceProfile
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 // End-to-end validation of the host transport seam using the bundled

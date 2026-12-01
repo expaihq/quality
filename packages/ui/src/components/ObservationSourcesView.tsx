@@ -124,7 +124,7 @@ export function ObservationSourcesView({
           Add an observation source
         </Text>
         <Text size="sm" c="dimmed">
-          Observation sources are wired with the Shiplight <Code>quality</Code> skill, not here. In your coding agent,
+          Observation sources are wired with the <Code>quality</Code> skill, not here. In your coding agent,
           run <Code>/quality improve</Code> and describe the CI workflow or artifact folder to observe — it makes the
           workflow publish canonical observations and writes <Code>.quality/config/observation-sources.yaml</Code> via a
           PR. A github-actions source must reference a repo in this org&apos;s GitHub App installation.

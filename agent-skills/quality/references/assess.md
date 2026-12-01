@@ -40,7 +40,7 @@ use the repository-local CLI shown in `SKILL.md` to exercise the newer interface
 From the target repository:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 analyze \
+npx --yes @expaihq/quality-tools@^0.3.0 analyze \
   --project-path <repo-root> \
   --observation-set <observation-set-id> \
   --view <optional-view-id>

@@ -1,6 +1,6 @@
 import type {
   QualityMapSourceAttribution
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import type { MarkdownSourceAttribution } from "../markdown-fallback/types";
 import type { EvidenceSourceAttribution } from "./types";
 

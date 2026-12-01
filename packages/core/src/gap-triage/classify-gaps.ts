@@ -3,7 +3,7 @@ import type {
   NormalizedExpectation,
   NormalizedQualityGraph,
   NormalizedQualityGraphResult
-} from "@shiplightai/quality-map";
+} from "@expaihq/quality-map";
 import type { FallbackCoverageRow, FallbackTarget } from "../markdown-fallback/types";
 import {
   deriveExpectationAssessment,

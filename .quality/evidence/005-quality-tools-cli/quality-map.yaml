@@ -256,7 +256,7 @@ expectations:
       summary: >-
         No check covers the command-line surface the `quality` agent skill
         actually depends on: that the documented flags keep their names and
-        meanings across a release. The skill pins `@shiplightai/quality-tools@^0.3.0`
+        meanings across a release. The skill pins `@expaihq/quality-tools@^0.3.0`
         and every installed copy calls these flags by name, so a rename inside
         that range breaks every consumer at once with nothing failing here first.
       next_step: >-

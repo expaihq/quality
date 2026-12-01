@@ -1,6 +1,6 @@
 "use server";
 
-import type { QcProjectSelection } from "@shiplightai/quality-ui";
+import type { QcProjectSelection } from "@expaihq/quality-ui";
 
 /**
  * Quality Explorer fixes its project root when the server starts (`qualityProjectRoot()`), so there

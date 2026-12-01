@@ -1,6 +1,6 @@
 import path from "node:path";
-import { buildMarkdownFallbackBatch, type MarkdownArtifactSource } from "@shiplightai/quality-core";
-import { parseQualityMaps, type QualityMapSource } from "@shiplightai/quality-map";
+import { buildMarkdownFallbackBatch, type MarkdownArtifactSource } from "@expaihq/quality-core";
+import { parseQualityMaps, type QualityMapSource } from "@expaihq/quality-map";
 import { projectIndexScanResult } from "../project-index/build-fixtures";
 
 export const gapTriageFixtureRoot = path.resolve("tests/fixtures/gap-triage");

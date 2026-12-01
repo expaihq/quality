@@ -9,7 +9,7 @@ const nonEmptyString = { $ref: "#/definitions/nonEmptyString" } as const;
 export function buildSavedViewsJsonSchema(): Record<string, unknown> {
   return {
     $schema: "http://json-schema.org/draft-07/schema#",
-    $id: "https://shiplight.dev/schemas/quality/views.schema.json",
+    $id: "https://raw.githubusercontent.com/expaihq/quality/main/packages/core/src/views/views.schema.json",
     title: "Quality Saved Assessment Scopes",
     type: "object",
     additionalProperties: false,

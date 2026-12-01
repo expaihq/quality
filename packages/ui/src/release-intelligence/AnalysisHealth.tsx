@@ -5,7 +5,7 @@ import {
   parseReleaseSystemFactFindings,
   systemFactFindingPresentation,
   type ReleaseAnalysisHealthView,
-} from "@shiplightai/quality-core/release-intelligence";
+} from "@expaihq/quality-core/release-intelligence";
 
 export function AnalysisHealthSummary({
   detail,

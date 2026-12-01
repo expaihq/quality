@@ -1,4 +1,4 @@
-import type { NormalizedQualityGraph } from "@shiplightai/quality-map";
+import type { NormalizedQualityGraph } from "@expaihq/quality-map";
 import { buildProjectIndex } from "../project-index/build-index";
 import { buildGapTriage } from "../gap-triage/build-gap-triage";
 import { deriveExpectationAssessment, evidenceForExpectation, isGateContext } from "../quality-structure/assessment";

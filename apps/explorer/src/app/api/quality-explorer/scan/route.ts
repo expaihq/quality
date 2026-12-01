@@ -5,7 +5,7 @@ import {
   type ScanDiagnostic,
   type ObservationSourceProfileEnvStatus,
   type ScanResult
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { getQcDataAccessForRequest, isQcOperationError, type QcOperationError } from "@/lib/quality-explorer/data-access";
 import { scanRequestSchema } from "./schema";
 

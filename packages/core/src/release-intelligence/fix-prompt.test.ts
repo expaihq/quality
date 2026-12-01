@@ -11,7 +11,7 @@ const issue = {
 describe('buildReleaseIssueFixPrompt', () => {
   it('gives an AI the release, behavior, source, and proof context needed to fix an issue', () => {
     const prompt = buildReleaseIssueFixPrompt({
-      repository: 'shiplight/example',
+      repository: 'example-org/example',
       commitSha: 'abc123def456',
       issue,
       behavior: {
@@ -29,7 +29,7 @@ describe('buildReleaseIssueFixPrompt', () => {
     expect(prompt).toContain('Context: Checkout / Checkout rejects expired cards');
     expect(prompt).toContain('Files: specs/checkout.md:12-18');
     expect(prompt).toContain('Missing proof: declined response, no order created');
-    expect(prompt).toContain('Analyzed at: shiplight/example@abc123def456');
+    expect(prompt).toContain('Analyzed at: example-org/example@abc123def456');
     expect(prompt).not.toContain('Workflow:');
     expect(prompt).not.toContain('Severity:');
     expect(prompt).toContain(
@@ -39,7 +39,7 @@ describe('buildReleaseIssueFixPrompt', () => {
 
   it('includes every System Fact finding and affected path in an analysis-input prompt', () => {
     const prompt = buildReleaseIssueFixPrompt({
-      repository: 'shiplight/example',
+      repository: 'example-org/example',
       commitSha: 'abc123def456',
       issue: { ...issue, kind: 'analysis_error' },
       systemFact: {
@@ -64,7 +64,7 @@ describe('buildReleaseIssueFixPrompt', () => {
 
   it('tells an AI to fix product code only for an observed behavior failure', () => {
     const prompt = buildReleaseIssueFixPrompt({
-      repository: 'shiplight/example',
+      repository: 'example-org/example',
       commitSha: 'abc123def456',
       issue: { ...issue, kind: 'failed' },
     });
@@ -94,7 +94,7 @@ describe('buildReleaseIssueFixPrompt', () => {
     'gives %s issues an accurate task and verification instruction',
     (kind, task, verification) => {
       const prompt = buildReleaseIssueFixPrompt({
-        repository: 'shiplight/example',
+        repository: 'example-org/example',
         commitSha: 'abc123def456',
         issue: { ...issue, kind },
       });
@@ -109,7 +109,7 @@ describe('buildReleaseIssueFixPromptForView', () => {
   it('joins a persisted issue to its behavior without platform record types', () => {
     const prompt = buildReleaseIssueFixPromptForView(
       {
-        repository: 'shiplight/example',
+        repository: 'example-org/example',
         release: { commitSha: 'a'.repeat(40) },
         features: [
           {

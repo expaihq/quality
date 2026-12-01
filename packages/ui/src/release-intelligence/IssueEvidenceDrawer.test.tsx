@@ -3,7 +3,7 @@
 import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { render, screen } from "@testing-library/react";
-import type { ReleaseIssueEvidenceView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseIssueEvidenceView } from "@expaihq/quality-core/release-intelligence";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { IssueEvidenceDrawer } from "./IssueEvidenceDrawer";
 
@@ -25,7 +25,7 @@ beforeAll(() => {
 
 const reason = "Every required proof facet is supported by admissible evidence.";
 const detail: ReleaseIssueEvidenceView = {
-  repository: "ShiplightAI/store",
+  repository: "ExampleOrg/store",
   release: { commitSha: "c".repeat(40) },
   features: [
     {

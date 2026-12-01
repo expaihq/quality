@@ -82,15 +82,18 @@ if ((failures == 0)); then
   require_fixed "no superseded behavior or chronological" \
     "${skill_root}/README.md" \
     "README.md must include the snapshot rule in specification completion"
-  require_fixed '| `specs/NNN-feature-name/test-spec.md` | `/shiplight cover`' \
+  require_fixed '| `specs/NNN-feature-name/test-spec.md` | Test producer' \
     "${skill_root}/SKILL.md" \
-    "the /shiplight cover ownership boundary is missing"
+    "the test producer ownership boundary is missing"
   require_fixed "## Spec Kit Ownership" "${skill_root}/references/spec-kit.md" \
     "the Spec Kit ownership contract is missing"
 fi
 
 forbid_regex 'speckit-project|spec-less|Spec-less' "${skill_root}" \
   "stale speckit-project or spec-less wording remains in spec-project"
+forbid_regex 'shiplight' "${skill_root}" \
+  "spec-project must not depend on Shiplight skills" -i
+
 forbid_regex 'quality|\.quality' "${skill_root}" \
   "spec-project must not know about Quality or .quality" -i \
   --exclude=README.md
@@ -98,7 +101,7 @@ forbid_regex 'quality|\.quality' "${skill_root}" \
 # The canonical installer locator is distribution metadata, not a dependency.
 readme_quality_matches="$({
   grep -Ein 'quality|\.quality' "${skill_root}/README.md" || true
-} | grep -Fv 'ShiplightAI/quality/agent-skills' || true)"
+} | grep -Fv 'expaihq/quality/agent-skills' || true)"
 if [[ -n "${readme_quality_matches}" ]]; then
   printf '%s\n' "${readme_quality_matches}" >&2
   fail "spec-project README must not describe a dependency on Quality or .quality"

@@ -16,8 +16,8 @@ import {
   Title,
   UnstyledButton
 } from "@mantine/core";
-import type { HumanSource, ProjectMapFeature, ScanResult } from "@shiplightai/quality-core";
-import type { TargetSummary } from "@shiplightai/quality-core/workspace";
+import type { HumanSource, ProjectMapFeature, ScanResult } from "@expaihq/quality-core";
+import type { TargetSummary } from "@expaihq/quality-core/workspace";
 
 // Explorer (spec 045): a flat, read-only feature index — the project's sources, then a scannable
 // feature table carrying at-a-glance quality columns (confidence · checks · gaps). QC is

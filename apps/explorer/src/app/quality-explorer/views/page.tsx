@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { ViewsManager } from "@shiplightai/quality-ui";
+import { ViewsManager } from "@expaihq/quality-ui";
 import { resolveScannerProject } from "@/lib/quality-explorer/scanner-project";
 
 export default async function ViewsPage(): Promise<React.ReactElement> {

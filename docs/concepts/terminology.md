@@ -1,6 +1,6 @@
 # Correctness terminology
 
-Shiplight Quality uses validation, verification, evidence, and observation for
+expaihq Quality uses validation, verification, evidence, and observation for
 different relationships. Keeping them separate matters as Quality expands from
 empirical testing toward reasoning methods such as static analysis and formal
 verification.

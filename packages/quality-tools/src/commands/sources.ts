@@ -2,7 +2,7 @@ import {
   serializeObservationSetsJsonSchema,
   serializeObservationSourceProfilesJsonSchema,
   serializeSavedViewsJsonSchema
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { printCommandError, type CommandResult } from "./result";
 
 function printSourcesHelp(): void {

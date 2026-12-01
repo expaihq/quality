@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildEvidenceDrawer,
   buildEvidenceView
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import {
   evidenceFallbackResult,
   evidenceStructuredResult,

@@ -31,14 +31,14 @@ const source: ObservationSourceRow = {
   transport: "github-actions",
   observationPath: "quality-observations.json",
   github: {
-    repo: "ShiplightAI/monots",
+    repo: "ExampleOrg/monots",
     workflow: "publish-cli.yml",
     artifactNames: ["junit"],
     branch: "main"
   }
 };
 
-function renderView(installedRepos: readonly string[] = ["ShiplightAI/monots"]): void {
+function renderView(installedRepos: readonly string[] = ["ExampleOrg/monots"]): void {
   render(
     <MantineProvider>
       <ObservationSourcesView profiles={[source]} installedRepos={installedRepos} />

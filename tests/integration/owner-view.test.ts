@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOwnerView } from "@shiplightai/quality-core";
+import { buildOwnerView } from "@expaihq/quality-core";
 import { ownerStructuredResult } from "../fixtures/owner-view/build-fixtures";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import { snapshotProjectFiles } from "../fixtures/quality-projects/file-snapshot";

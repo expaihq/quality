@@ -7,7 +7,7 @@ import { CopyInstruction } from "./CopyInstruction";
 import { removeViewInstruction } from "../lib/instructions";
 import { useEffect, useMemo, useState } from "react";
 import { Alert, Badge, Code, Group, Paper, Stack, Text, Title } from "@mantine/core";
-import type { ScanDiagnostic, ScanResult } from "@shiplightai/quality-core";
+import type { ScanDiagnostic, ScanResult } from "@expaihq/quality-core";
 
 interface ScanResponse {
   readonly result: ScanResult;
@@ -178,7 +178,7 @@ export function ViewsManager({
           Add a view
         </Text>
         <Text size="sm" c="dimmed">
-          Saved views are authored with the Shiplight <Code>quality</Code> skill, not here. In your coding agent, run{" "}
+          Saved views are authored with the <Code>quality</Code> skill, not here. In your coding agent, run{" "}
           <Code>/quality improve</Code> and describe the reusable feature slice you want — it validates the feature ids
           against <Code>.quality/project-map.yaml</Code> and writes <Code>.quality/config/views.yaml</Code> via a PR.
         </Text>

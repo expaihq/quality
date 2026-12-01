@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { locateYamlPath } from "@shiplightai/quality-map";
+import { locateYamlPath } from "@expaihq/quality-map";
 
 describe("YAML source location lookup", () => {
   const rawText = `schema_version: 1

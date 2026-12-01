@@ -13,7 +13,7 @@ import {
   Textarea,
   Title,
 } from "@mantine/core";
-import type { ReleaseDetailView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseDetailView } from "@expaihq/quality-core/release-intelligence";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useReleaseApi } from "./host";

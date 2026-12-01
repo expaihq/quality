@@ -5,8 +5,8 @@ const { scanOp } = vi.hoisted(() => ({
   scanOp: vi.fn(async () => ({ result: {}, observationSourceEnv: [] })),
 }));
 
-vi.mock("@shiplightai/quality-core/operations", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@shiplightai/quality-core/operations")>()),
+vi.mock("@expaihq/quality-core/operations", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@expaihq/quality-core/operations")>()),
   scanOp,
 }));
 

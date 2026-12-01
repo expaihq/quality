@@ -26,7 +26,7 @@ interface Manifest {
   readonly peerDependencies?: Readonly<Record<string, string>>;
 }
 
-// Release gate for @shiplightai/quality-ui, mirroring packages/quality-tools/scripts/check-package-size.mjs.
+// Release gate for @expaihq/quality-ui, mirroring packages/quality-tools/scripts/check-package-size.mjs.
 //
 // Package size is a user-experience concern: this package is consumed by two Next apps, so anything
 // shipped here lands in an install (and, for the stylesheet, in a browser). The gate enforces four
@@ -135,7 +135,7 @@ function checkSize(label: string, current: number, baselineValue: number): void 
   const percent = (delta / baselineValue) * 100;
 
   console.log(
-    `@shiplightai/quality-ui ${label} size: ${current} bytes ` +
+    `@expaihq/quality-ui ${label} size: ${current} bytes ` +
       `(baseline ${baselineValue}, ${percent >= 0 ? "+" : ""}${percent.toFixed(2)}%, limit ${maxSize})`,
   );
 

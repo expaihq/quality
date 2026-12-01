@@ -6,7 +6,7 @@ import {
   summarizeGapRecords,
   type GapRecord,
   type MetricDrilldownRecord
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 
 function analyticsRecord(
   recordId: string,

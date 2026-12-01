@@ -28,7 +28,7 @@ See [Who decides what](concepts/who-decides-what.md).
 Run the published tool without installing it globally:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 <command>
+npx --yes @expaihq/quality-tools@^0.3.0 <command>
 ```
 
 The `^0.3.0` range uses the compatible 0.3 release line. Add `--help` after any
@@ -77,7 +77,7 @@ by `analyze`.
 Validate one quality map:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 validate \
+npx --yes @expaihq/quality-tools@^0.3.0 validate \
   .quality/evidence/checkout/quality-map.yaml
 ```
 
@@ -95,7 +95,7 @@ versions describe `--observation-set` as required and reject the omission.
 Assess the whole project with a saved observation set:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 analyze \
+npx --yes @expaihq/quality-tools@^0.3.0 analyze \
   --project-path . \
   --observation-set release-results
 ```
@@ -103,7 +103,7 @@ npx --yes @shiplightai/quality-tools@^0.3.0 analyze \
 Assess one saved view:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 analyze \
+npx --yes @expaihq/quality-tools@^0.3.0 analyze \
   --project-path . \
   --observation-set release-results \
   --view checkout-release
@@ -112,7 +112,7 @@ npx --yes @shiplightai/quality-tools@^0.3.0 analyze \
 Convert a JUnit report in CI:
 
 ```bash
-npx --yes @shiplightai/quality-tools@^0.3.0 observations from-junit \
+npx --yes @expaihq/quality-tools@^0.3.0 observations from-junit \
   reports/junit.xml \
   --output quality-observations.json
 ```

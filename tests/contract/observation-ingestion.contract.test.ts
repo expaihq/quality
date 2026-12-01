@@ -7,7 +7,7 @@ import {
   normalizeObservationBatches,
   parseQualityObservationManifest,
   resolveObservations
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { analyticsStructuredResult } from "../fixtures/analytics/build-fixtures";
 import {
   cliBrowserJunitFixture,
@@ -218,9 +218,9 @@ describe("observation ingestion contract", () => {
       source: {
         id: "github-actions",
         kind: "ci",
-        label: "Publish shiplightai CLI",
+        label: "Publish example CLI",
         run_id: "27092384832",
-        run_url: "https://github.com/ShiplightAI/monots/actions/runs/27092384832"
+        run_url: "https://github.com/ExampleOrg/monots/actions/runs/27092384832"
       },
       observed_at: "2026-06-07T12:25:58Z",
       revision: {
@@ -335,9 +335,9 @@ describe("observation ingestion contract", () => {
       source: {
         id: "github-actions",
         kind: "ci",
-        label: "Publish shiplightai CLI",
+        label: "Publish example CLI",
         run_id: "27092384832",
-        run_url: "https://github.com/ShiplightAI/monots/actions/runs/27092384832"
+        run_url: "https://github.com/ExampleOrg/monots/actions/runs/27092384832"
       },
       revision: {
         commit: "367a89353a3ab9cfebaf0c0a9f70dd86b89a741f"

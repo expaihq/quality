@@ -1,6 +1,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { evaluateObservationSourceProfilesEnv, parseObservationSourceProfiles } from "@shiplightai/quality-core";
+import { evaluateObservationSourceProfilesEnv, parseObservationSourceProfiles } from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 describe("observation source profile contract", () => {
@@ -15,7 +15,7 @@ describe("observation source profile contract", () => {
     transport: "github-actions"
     observation_path: "quality-observations.json"
     github:
-      repo: "ShiplightAI/monots"
+      repo: "ExampleOrg/monots"
       workflow: "publish-cli.yml"
       artifact_names:
         - "quality-observations-cli"
@@ -30,7 +30,7 @@ describe("observation source profile contract", () => {
       path: "artifacts/quality"
     auth:
       required_env:
-        - "SHIPLIGHT_SESSION_TOKEN"
+        - "E2E_SESSION_TOKEN"
 `
       }
     ]);
@@ -72,7 +72,7 @@ describe("observation source profile contract", () => {
         {
           profileId: "local-review",
           allPresent: false,
-          requiredEnv: [{ name: "SHIPLIGHT_SESSION_TOKEN", present: false }]
+          requiredEnv: [{ name: "E2E_SESSION_TOKEN", present: false }]
         }
       ]);
     } finally {
@@ -136,7 +136,7 @@ describe("observation source profile contract", () => {
     transport: "github-actions"
     observation_path: "quality-observations.json"
     github:
-      repo: "ShiplightAI/monots"
+      repo: "ExampleOrg/monots"
       workflow: "publish-cli.yml"
       artifact_names:
         - "quality-observations-cli"

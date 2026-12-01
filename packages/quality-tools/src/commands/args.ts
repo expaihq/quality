@@ -1,4 +1,4 @@
-import type { ObservationSetExecutionSelection } from "@shiplightai/quality-core";
+import type { ObservationSetExecutionSelection } from "@expaihq/quality-core";
 
 export interface OptionValue {
   readonly nextIndex: number;

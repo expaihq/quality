@@ -5,7 +5,7 @@ import { MantineProvider } from "@mantine/core";
 import { cleanup, screen } from "@testing-library/react";
 import { render } from "../testing";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import type { ObservationResolutionAuditRow } from "@shiplightai/quality-core";
+import type { ObservationResolutionAuditRow } from "@expaihq/quality-core";
 import { QcUiHostProvider, type QcUiHost } from "../host";
 import { ObservationAuditPanel } from "./ObservationAuditPanel";
 
@@ -70,20 +70,20 @@ describe("ObservationAuditPanel run evidence", () => {
     renderPanel([
       auditRow({
         evidenceRefs: [
-          { ref: "https://app.shiplight.ai/runs/8412?test=99231", label: "Shiplight run 8412" }
+          { ref: "https://runs.example.com/runs/8412?test=99231", label: "Hosted run 8412" }
         ]
       })
     ]);
 
-    const link = screen.getByRole("link", { name: /Shiplight run 8412/ });
-    expect(link).toHaveAttribute("href", "https://app.shiplight.ai/runs/8412?test=99231");
+    const link = screen.getByRole("link", { name: /Hosted run 8412/ });
+    expect(link).toHaveAttribute("href", "https://runs.example.com/runs/8412?test=99231");
     expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
     expect(link).toHaveAttribute("target", "_blank");
-    expect(screen.getByText("app.shiplight.ai")).toBeInTheDocument();
+    expect(screen.getByText("runs.example.com")).toBeInTheDocument();
   });
 
   it("falls back to a generic label when the producer supplied none", () => {
-    renderPanel([auditRow({ evidenceRefs: [{ ref: "https://app.shiplight.ai/runs/8412" }] })]);
+    renderPanel([auditRow({ evidenceRefs: [{ ref: "https://runs.example.com/runs/8412" }] })]);
 
     expect(screen.getByRole("link", { name: /Run evidence/ })).toBeInTheDocument();
   });
@@ -134,18 +134,18 @@ describe("ObservationAuditPanel run evidence", () => {
   it("keeps run evidence separate from the workflow run link", () => {
     renderPanel([
       auditRow({
-        runUrl: "https://github.com/ShiplightAI/shipyard/actions/runs/42",
-        evidenceRefs: [{ ref: "https://app.shiplight.ai/runs/8412", label: "Shiplight run 8412" }]
+        runUrl: "https://github.com/ExampleOrg/shipyard/actions/runs/42",
+        evidenceRefs: [{ ref: "https://runs.example.com/runs/8412", label: "Hosted run 8412" }]
       })
     ]);
 
     expect(screen.getByRole("link", { name: /Open workflow result/ })).toHaveAttribute(
       "href",
-      "https://github.com/ShiplightAI/shipyard/actions/runs/42"
+      "https://github.com/ExampleOrg/shipyard/actions/runs/42"
     );
-    expect(screen.getByRole("link", { name: /Shiplight run 8412/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Hosted run 8412/ })).toHaveAttribute(
       "href",
-      "https://app.shiplight.ai/runs/8412"
+      "https://runs.example.com/runs/8412"
     );
   });
 });

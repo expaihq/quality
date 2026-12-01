@@ -3,7 +3,7 @@
 import "@testing-library/jest-dom/vitest";
 import { MantineProvider } from "@mantine/core";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import type { ReleaseFeatureBrowserView } from "@shiplightai/quality-core/release-intelligence";
+import type { ReleaseFeatureBrowserView } from "@expaihq/quality-core/release-intelligence";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { FeatureBrowser } from "./FeatureBrowser";
 
@@ -28,7 +28,7 @@ afterEach(() => cleanup());
 
 const commitSha = "b".repeat(40);
 const detail: ReleaseFeatureBrowserView = {
-  repository: "ShiplightAI/store",
+  repository: "ExampleOrg/store",
   release: { commitSha },
   features: [
     {
@@ -113,7 +113,7 @@ describe("FeatureBrowser", () => {
 
     expect(screen.getByRole("link", { name: "Feature source ↗" })).toHaveAttribute(
       "href",
-      `https://github.com/ShiplightAI/store/blob/${commitSha}/quality/checkout.yaml#L7`,
+      `https://github.com/ExampleOrg/store/blob/${commitSha}/quality/checkout.yaml#L7`,
     );
     fireEvent.click(screen.getByRole("button", { name: /Checkout succeeds/ }));
     expect(onViewAssessment).toHaveBeenCalledWith("assessment-1");

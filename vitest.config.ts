@@ -5,19 +5,19 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./apps/explorer/src"),
-      "@shiplightai/quality-core/priority": path.resolve(
+      "@expaihq/quality-core/priority": path.resolve(
         __dirname,
         "./packages/core/src/quality-structure/priority.ts",
       ),
-      "@shiplightai/quality-core/assessment": path.resolve(
+      "@expaihq/quality-core/assessment": path.resolve(
         __dirname,
         "./packages/core/src/quality-structure/assessment.ts",
       ),
-      "@shiplightai/quality-core": path.resolve(__dirname, "./packages/core/src"),
-      "@shiplightai/quality-map": path.resolve(__dirname, "./packages/quality-map/src"),
-      "@shiplightai/quality-tools": path.resolve(__dirname, "./packages/quality-tools/src/index.ts"),
-      "@shiplightai/quality-ui/styles.css": path.resolve(__dirname, "./packages/ui/src/styles.css"),
-      "@shiplightai/quality-ui": path.resolve(__dirname, "./packages/ui/src/index.ts"),
+      "@expaihq/quality-core": path.resolve(__dirname, "./packages/core/src"),
+      "@expaihq/quality-map": path.resolve(__dirname, "./packages/quality-map/src"),
+      "@expaihq/quality-tools": path.resolve(__dirname, "./packages/quality-tools/src/index.ts"),
+      "@expaihq/quality-ui/styles.css": path.resolve(__dirname, "./packages/ui/src/styles.css"),
+      "@expaihq/quality-ui": path.resolve(__dirname, "./packages/ui/src/index.ts"),
     },
   },
   test: {

@@ -47,13 +47,13 @@ importers:
       '@mantine/hooks':
         specifier: ^9.4.1
         version: 9.5.1(react@19.2.8)
-      '@shiplightai/quality-core':
+      '@expaihq/quality-core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@shiplightai/quality-map':
+      '@expaihq/quality-map':
         specifier: workspace:*
         version: link:../../packages/quality-map
-      '@shiplightai/quality-ui':
+      '@expaihq/quality-ui':
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -93,7 +93,7 @@ importers:
 
   packages/core:
     dependencies:
-      '@shiplightai/quality-map':
+      '@expaihq/quality-map':
         specifier: workspace:^
         version: link:../quality-map
       adm-zip:
@@ -150,10 +150,10 @@ importers:
         specifier: 2.9.0
         version: 2.9.0
     devDependencies:
-      '@shiplightai/quality-core':
+      '@expaihq/quality-core':
         specifier: workspace:*
         version: link:../core
-      '@shiplightai/quality-map':
+      '@expaihq/quality-map':
         specifier: workspace:*
         version: link:../quality-map
       '@types/node':
@@ -168,7 +168,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@shiplightai/quality-core':
+      '@expaihq/quality-core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

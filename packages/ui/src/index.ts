@@ -1,4 +1,4 @@
-// Public surface of `@shiplightai/quality-ui`.
+// Public surface of `@expaihq/quality-ui`.
 //
 // Only the components a host actually mounts as a page body are exported, plus the providers that
 // must wrap them. Leaf components (Breadcrumb, GateLink, HelpTooltip, …) stay internal so the two
@@ -24,5 +24,5 @@ export {
   type ScannerProject,
 } from "./host";
 
-// Pure presentation helpers live at `@shiplightai/quality-ui/helpers` — a Next-free entry, so a
+// Pure presentation helpers live at `@expaihq/quality-ui/helpers` — a Next-free entry, so a
 // plain-Node consumer (tests, scripts) can import them without resolving next/link.

@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import {
   ReleaseUiHostProvider,
   type ReleaseUiHost,
-} from "@shiplightai/quality-ui/release-intelligence";
-import "@shiplightai/quality-ui/release-intelligence.css";
+} from "@expaihq/quality-ui/release-intelligence";
+import "@expaihq/quality-ui/release-intelligence.css";
 
 const host: ReleaseUiHost = {
   routeBase: "/release-intelligence",

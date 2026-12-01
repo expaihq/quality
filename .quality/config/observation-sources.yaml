@@ -20,7 +20,7 @@ profiles:
         - "GITHUB_TOKEN"
 
     github:
-      repo: "ShiplightAI/quality"
+      repo: "expaihq/quality"
       workflow: "ci.yml"
       # Exact names, one per uploaded artifact. A single selector that matches
       # several artifacts is rejected as ambiguous and yields no observations,

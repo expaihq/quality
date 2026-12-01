@@ -8,7 +8,7 @@ import {
   normalizeObservationBatches,
   scanProject,
   resolveObservations
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import { analyticsStructuredResult } from "../fixtures/analytics/build-fixtures";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import {
@@ -148,10 +148,10 @@ describe("observation ingestion integration", () => {
   it("combines release JUnit artifacts without over-claiming missing unit proof", async () => {
     const fixture = await createFixtureProject("observation-release-fixtures", [
       {
-        relativePath: path.join(".quality", "evidence", "002-shiplightai-cli", "quality-map.yaml"),
+        relativePath: path.join(".quality", "evidence", "002-example-cli", "quality-map.yaml"),
         contents: `target:
-  id: "002-shiplightai-cli"
-  name: "shiplightai CLI & Playwright Library"
+  id: "002-example-cli"
+  name: "example CLI & Playwright Library"
   scope: "feature"
 expectations:
   - id: "exp-allowlist"
@@ -252,10 +252,10 @@ expectations:
         contents: "export {};\n"
       },
       {
-        relativePath: path.join(".quality", "evidence", "003-shiplightai-mcp-server", "quality-map.yaml"),
+        relativePath: path.join(".quality", "evidence", "003-example-mcp-server", "quality-map.yaml"),
         contents: `target:
-  id: "003-shiplightai-mcp-server"
-  name: "@shiplightai/mcp UI-Automation Server"
+  id: "003-example-mcp-server"
+  name: "@example/mcp UI-Automation Server"
   scope: "feature"
 expectations:
   - id: "exp-browser-tools"
@@ -395,7 +395,7 @@ expectations:
       const resolved = resolveObservations(result, merged);
       const cliEvaluation = buildTargetEvaluation({
         result,
-        targetId: ".quality/evidence/002-shiplightai-cli/quality-map.yaml#target:002-shiplightai-cli",
+        targetId: ".quality/evidence/002-example-cli/quality-map.yaml#target:002-example-cli",
         observations: resolved,
         selection: {
           commit: publishCliRunFixture.headSha
@@ -403,7 +403,7 @@ expectations:
       });
       const mcpEvaluation = buildTargetEvaluation({
         result,
-        targetId: ".quality/evidence/003-shiplightai-mcp-server/quality-map.yaml#target:003-shiplightai-mcp-server",
+        targetId: ".quality/evidence/003-example-mcp-server/quality-map.yaml#target:003-example-mcp-server",
         observations: resolved,
         selection: {
           commit: publishMcpRunFixture.headSha
@@ -476,10 +476,10 @@ expectations:
   it("resolves Playwright JSON artifacts into evaluation-ready observations", async () => {
     const fixture = await createFixtureProject("observation-playwright-json", [
       {
-        relativePath: path.join(".quality", "evidence", "002-shiplightai-cli", "quality-map.yaml"),
+        relativePath: path.join(".quality", "evidence", "002-example-cli", "quality-map.yaml"),
         contents: `target:
-  id: "002-shiplightai-cli"
-  name: "shiplightai CLI & Playwright Library"
+  id: "002-example-cli"
+  name: "example CLI & Playwright Library"
   scope: "feature"
 expectations:
   - id: "exp-example-homepage"
@@ -530,7 +530,7 @@ expectations:
       const resolved = resolveObservations(result, ingested);
       const evaluation = buildTargetEvaluation({
         result,
-        targetId: ".quality/evidence/002-shiplightai-cli/quality-map.yaml#target:002-shiplightai-cli",
+        targetId: ".quality/evidence/002-example-cli/quality-map.yaml#target:002-example-cli",
         observations: resolved,
         selection: {
           commit: publishCliRunFixture.headSha

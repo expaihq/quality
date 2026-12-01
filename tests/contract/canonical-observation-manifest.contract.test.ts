@@ -3,7 +3,7 @@ import {
   buildQualityObservationManifestJsonSchema,
   ingestObservationManifest,
   parseQualityObservationManifest
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 
 function canonicalManifest(
   observations: readonly Record<string, unknown>[] = [

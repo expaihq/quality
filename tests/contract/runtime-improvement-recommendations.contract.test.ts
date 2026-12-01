@@ -3,7 +3,7 @@ import {
   buildRuntimeImprovementRecommendations,
   type ScanResult,
   type TargetEvaluationSnapshot
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 
 function makeResult(): ScanResult {
   return {
@@ -86,7 +86,7 @@ function makeResult(): ScanResult {
             target: {
               normalizedId: "target-cli",
               localId: "002-cli",
-              name: "Shiplight CLI"
+              name: "Example CLI"
             },
             expectations: [
               {
@@ -106,7 +106,7 @@ function makeResult(): ScanResult {
                 expectationId: "exp-cli-release",
                 type: "e2e",
                 path: "apps/cli/tests/release.spec.ts",
-                command: "pnpm --filter shiplightai test:e2e",
+                command: "pnpm --filter example-cli test:e2e",
                 contexts: []
               }
             ],
@@ -185,7 +185,7 @@ function makeTargets(): readonly TargetEvaluationSnapshot[] {
       state: "available",
       targetId: "target-cli",
       targetLocalId: "002-cli",
-      displayName: "Shiplight CLI",
+      displayName: "Example CLI",
       evaluatedAt: "2026-06-09T00:00:00.000Z",
       observedState: "fail",
       counts: {
@@ -242,7 +242,7 @@ describe("runtime improvement recommendations", () => {
       projectedScore: 64
     });
     expect(recommendations[1]).toMatchObject({
-      targetName: "Shiplight CLI",
+      targetName: "Example CLI",
       observedState: "fail",
       potentialLift: 30,
       projectedScore: 44

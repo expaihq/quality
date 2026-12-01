@@ -9,10 +9,10 @@ describe("release action run configuration", () => {
   it("accepts a workflow run URL with an attempt", () => {
     expect(
       resolveActionRunReference(
-        "https://github.com/ShiplightAI/shipyard/actions/runs/32042052300/attempts/2",
+        "https://github.com/ExampleOrg/shipyard/actions/runs/32042052300/attempts/2",
       ),
     ).toEqual({
-      owner: "ShiplightAI",
+      owner: "ExampleOrg",
       repo: "shipyard",
       runId: "32042052300",
       runAttempt: 2,
@@ -20,17 +20,17 @@ describe("release action run configuration", () => {
   });
 
   it("infers a numeric run's repository from HTTPS or SSH origin", () => {
-    expect(resolveActionRunReference("42", "git@github.com:ShiplightAI/shipyard.git")).toEqual({
-      owner: "ShiplightAI",
+    expect(resolveActionRunReference("42", "git@github.com:ExampleOrg/shipyard.git")).toEqual({
+      owner: "ExampleOrg",
       repo: "shipyard",
       runId: "42",
     });
-    expect(parseGitHubRemote("https://github.com/ShiplightAI/quality.git")).toEqual({
-      owner: "ShiplightAI",
+    expect(parseGitHubRemote("https://github.com/ExampleOrg/quality.git")).toEqual({
+      owner: "ExampleOrg",
       repo: "quality",
     });
-    expect(parseGitHubRemote("git@github-loggia:ShiplightAI/shipyard.git")).toEqual({
-      owner: "ShiplightAI",
+    expect(parseGitHubRemote("git@github-loggia:ExampleOrg/shipyard.git")).toEqual({
+      owner: "ExampleOrg",
       repo: "shipyard",
     });
   });

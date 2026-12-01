@@ -374,9 +374,9 @@ describe("quality-tools observations", () => {
       "--observed-at",
       "2026-07-26T18:00:00Z",
       "--artifact-ref",
-      "https://app.shiplight.ai/runs/8412?test=99231",
+      "https://runs.example.com/runs/8412?test=99231",
       "--artifact-label",
-      "Shiplight run 8412",
+      "Hosted run 8412",
       "--output",
       destination
     ]);
@@ -387,7 +387,7 @@ describe("quality-tools observations", () => {
         path: ".github/workflows/publish.yml",
         status: "pass",
         artifacts: [
-          { ref: "https://app.shiplight.ai/runs/8412?test=99231", label: "Shiplight run 8412" }
+          { ref: "https://runs.example.com/runs/8412?test=99231", label: "Hosted run 8412" }
         ]
       }
     ]);
@@ -412,7 +412,7 @@ describe("quality-tools observations", () => {
           {
             path: "tests/checkout.yaml",
             status: "pass",
-            artifacts: [{ ref: "https://app.shiplight.ai/runs/8412?test=1" }]
+            artifacts: [{ ref: "https://runs.example.com/runs/8412?test=1" }]
           }
         ]
       })
@@ -432,7 +432,7 @@ describe("quality-tools observations", () => {
       {
         path: "tests/checkout.yaml",
         status: "pass",
-        artifacts: [{ ref: "https://app.shiplight.ai/runs/8412?test=1" }]
+        artifacts: [{ ref: "https://runs.example.com/runs/8412?test=1" }]
       },
       { path: "tests/login.yaml", status: "pass" }
     ]);

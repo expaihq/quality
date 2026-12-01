@@ -30,7 +30,7 @@ Spec Kit owns and maintains:
 
 Do not hand-edit those artifacts from `spec-project`; invoke the corresponding
 Spec Kit workflow to create or reconcile them. Spec Kit does not own
-`test-spec.md`, `test-report.md`, or tests. Preserve the `/shiplight cover`
+`test-spec.md`, `test-report.md`, or tests. Preserve the test producer
 handoffs in the main skill.
 
 When reconciling an existing feature, instruct the Spec Kit workflow to rewrite
@@ -56,7 +56,7 @@ expose slash commands such as `/speckit.specify`. Inspect the initialized
 integration instead of assuming one spelling.
 
 After planning is accepted, return to the main lifecycle for the
-regression-first `/shiplight cover` handoff, implementation, verification, and
+regression-first test producer handoff, implementation, verification, and
 final verification run.
 
 ## Pointers and Branches

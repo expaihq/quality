@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildWorkspace, scanProject, selectWorkspaceTarget } from "@shiplightai/quality-core";
+import { buildWorkspace, scanProject, selectWorkspaceTarget } from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 import { snapshotProjectFiles } from "../fixtures/quality-projects/file-snapshot";
 

@@ -3,7 +3,7 @@ import {
   applyGapFilters,
   buildGapTriage,
   createGapNavigationContext
-} from "@shiplightai/quality-core";
+} from "@expaihq/quality-core";
 import {
   gapFallbackResult,
   gapStructuredResult

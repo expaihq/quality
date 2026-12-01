@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { executeObservationSourceProfile, findObservationSourceProfile, scanProject } from "@shiplightai/quality-core";
+import { executeObservationSourceProfile, findObservationSourceProfile, scanProject } from "@expaihq/quality-core";
 import { createFixtureProject } from "../fixtures/quality-projects/build-fixtures";
 
 describe("canonical observation file convention", () => {

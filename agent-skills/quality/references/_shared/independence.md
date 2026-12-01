@@ -90,6 +90,6 @@ decision exactly as self-advancing a gate would.
 ## Layering rule
 
 Quality may know about and drive the producers (top knows bottom — it can hand an
-evidence gap to `/shiplight cover` or a producer). The producers must **not** know
+evidence gap to a producer). The producers must **not** know
 about Quality. Keep the dependency one-directional and the file interface the only
 coupling.
