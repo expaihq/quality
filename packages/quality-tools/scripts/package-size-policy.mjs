@@ -1,3 +1,24 @@
+/**
+ * Reads `npm view <pkg>@latest <fields> --json`.
+ *
+ * npm 11 prints one object. npm 12 wraps it in an array even when a single
+ * version matches. `@latest` names one version, so anything other than one
+ * release is an error, not a value to guess from.
+ */
+export function parseRegistryView(output) {
+  let parsed = JSON.parse(output);
+  if (Array.isArray(parsed)) {
+    if (parsed.length !== 1) {
+      throw new Error(`npm view returned ${parsed.length} entries; expected exactly one release.`);
+    }
+    parsed = parsed[0];
+  }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("npm view output is not a release object.");
+  }
+  return parsed;
+}
+
 function limitFor(baselineBytes, maxIncreasePercent) {
   return Math.floor(baselineBytes * (1 + maxIncreasePercent / 100));
 }
