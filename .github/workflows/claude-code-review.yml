@@ -1,7 +1,7 @@
 name: Claude Code Review
 
 # Self-contained: this repo is public, so its review gate is inlined rather than
-# called out to a private shared claude-review action. A
+# called out to the private ShiplightAI/internal-tools/claude-review action. A
 # public repo whose CI depends on a private action cannot be read or reproduced
 # by outside contributors, never runs for fork PRs (secrets are withheld there),
 # and breaks whenever org-side action access changes. Nothing in the shared
@@ -90,7 +90,7 @@ jobs:
               `value.schema_version === "5"` turns a stale artifact into a hard
               failure, so flag version bumps that ship without a migration, a
               tolerant read path, or an actionable non-5xx error.
-            - Published surface: `@expaihq/quality-tools` is on npm and the
+            - Published surface: `@shiplightai/quality-tools` is on npm and the
               agent skill pins `@^0.3.0`. Flag breaking changes to its CLI flags,
               command names, or exported API that arrive without a version bump.
             - `agent-skills/**` are instructions an agent executes verbatim inside
