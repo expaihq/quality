@@ -18,8 +18,8 @@ importers:
         specifier: 25.9.1
         version: 25.9.1
       adm-zip:
-        specifier: 0.5.16
-        version: 0.5.16
+        specifier: 0.6.1
+        version: 0.6.1
       ajv:
         specifier: 6.14.0
         version: 6.14.0
@@ -41,12 +41,6 @@ importers:
 
   apps/explorer:
     dependencies:
-      '@mantine/core':
-        specifier: ^9.4.1
-        version: 9.5.1(@mantine/hooks@9.5.1(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@mantine/hooks':
-        specifier: ^9.4.1
-        version: 9.5.1(react@19.2.8)
       '@expaihq/quality-core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -56,6 +50,12 @@ importers:
       '@expaihq/quality-ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@mantine/core':
+        specifier: ^9.4.1
+        version: 9.5.1(@mantine/hooks@9.5.1(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@mantine/hooks':
+        specifier: ^9.4.1
+        version: 9.5.1(react@19.2.8)
       lucide-react:
         specifier: ^1.8.0
         version: 1.28.0(react@19.2.8)
@@ -97,11 +97,11 @@ importers:
         specifier: workspace:^
         version: link:../quality-map
       adm-zip:
-        specifier: 0.5.16
-        version: 0.5.16
+        specifier: 0.6.1
+        version: 0.6.1
       fast-xml-parser:
-        specifier: 4.5.3
-        version: 4.5.3
+        specifier: 4.5.7
+        version: 4.5.7
       yaml:
         specifier: 2.9.0
         version: 2.9.0
@@ -141,11 +141,11 @@ importers:
   packages/quality-tools:
     dependencies:
       adm-zip:
-        specifier: 0.5.16
-        version: 0.5.16
+        specifier: 0.6.1
+        version: 0.6.1
       fast-xml-parser:
-        specifier: 4.5.3
-        version: 4.5.3
+        specifier: 4.5.7
+        version: 4.5.7
       yaml:
         specifier: 2.9.0
         version: 2.9.0
@@ -1216,9 +1216,9 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  adm-zip@0.5.16:
-    resolution: {integrity: sha512-TGw5yVi4saajsSEgz25grObGHEUaDrniwvA2qwSC060KfqGPdglhvPMA2lPIoxs3PQIItj2iag35fONcQqgUaQ==}
-    engines: {node: '>=12.0'}
+  adm-zip@0.6.1:
+    resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
+    engines: {node: '>=14.0'}
 
   ajv@6.14.0:
     resolution: {integrity: sha512-IWrosm/yrn43eiKqkfkHis7QioDleaXQHdDVPKg0FSwwd/DuvyX79TZnFOnYpB7dcsFAMmtFztZuXPDvSePkFw==}
@@ -1378,8 +1378,8 @@ packages:
   fast-json-stable-stringify@2.1.0:
     resolution: {integrity: sha512-lhd/wF+Lk98HZoTCtlVraHtfh5XYijIjalXck7saUtuanSDyLMxnHhSXEDJqHxD7msR8D0uCmqlkwjCV8xvwHw==}
 
-  fast-xml-parser@4.5.3:
-    resolution: {integrity: sha512-RKihhV+SHsIUGXObeVy9AXiBbFwkVk7Syp8XgwN5U3JV416+Gwp/GO9i0JYKmikykgz/UHRrrV4ROuZEo/T0ig==}
+  fast-xml-parser@4.5.7:
+    resolution: {integrity: sha512-a6Qh1RMCNbSrU1+sAyAAZH3rTe+OaWJbNZIq0S+ifZciUUOQtlVxBJwoTUE2bYhysmG/RYyI5WJFIKdBahJdrQ==}
     hasBin: true
 
   fdir@6.5.0:
@@ -2610,7 +2610,7 @@ snapshots:
 
   acorn@8.18.0: {}
 
-  adm-zip@0.5.16: {}
+  adm-zip@0.6.1: {}
 
   ajv@6.14.0:
     dependencies:
@@ -2809,7 +2809,7 @@ snapshots:
 
   fast-json-stable-stringify@2.1.0: {}
 
-  fast-xml-parser@4.5.3:
+  fast-xml-parser@4.5.7:
     dependencies:
       strnum: 1.1.2
 

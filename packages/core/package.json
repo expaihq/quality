@@ -139,8 +139,8 @@
   },
   "dependencies": {
     "@expaihq/quality-map": "workspace:^",
-    "adm-zip": "0.5.16",
-    "fast-xml-parser": "4.5.3",
+    "adm-zip": "0.6.1",
+    "fast-xml-parser": "4.5.7",
     "yaml": "2.9.0",
     "zod": "3.25.76"
   },
