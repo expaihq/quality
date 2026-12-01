@@ -19,15 +19,16 @@
     "typecheck": "pnpm --recursive --if-present typecheck"
   },
   "devDependencies": {
-    "@types/node": "25.9.1",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "^16.3.2",
+    "@types/node": "25.9.1",
     "adm-zip": "0.6.1",
     "ajv": "6.14.0",
     "jsdom": "^29.1.1",
-    "tsx": "4.21.0",
+    "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "vitest": "2.1.9",
+    "vite": "8.4.0",
+    "vitest": "4.1.12",
     "yaml": "2.9.0"
   }
 }
