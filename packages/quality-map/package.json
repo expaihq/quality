@@ -1,6 +1,6 @@
 {
   "name": "@expaihq/quality-map",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Schema, parser, validation, normalization, and diagnostics for quality maps.",
   "license": "MIT",
