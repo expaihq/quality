@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parsePackOutput, type PackFile } from "./pack-output";
 
 interface SizeBaseline {
   readonly baselineVersion: string;
@@ -10,18 +11,8 @@ interface SizeBaseline {
   readonly maxIncreasePercent: number;
 }
 
-interface PackFile {
-  readonly path?: string;
-  readonly size?: number;
-}
-
-interface PackResult {
-  readonly size?: number;
-  readonly unpackedSize?: number;
-  readonly files?: readonly PackFile[];
-}
-
 interface Manifest {
+  readonly name?: string;
   readonly dependencies?: Readonly<Record<string, string>>;
   readonly peerDependencies?: Readonly<Record<string, string>>;
 }
@@ -58,16 +49,15 @@ if (!Number.isInteger(baselineUnpackedSize) || baselineUnpackedSize <= 0) {
   throw new Error("package-size.json baselineUnpackedBytes must be a positive integer.");
 }
 
+const manifest = JSON.parse(readFileSync(resolve(packageRoot, "package.json"), "utf8")) as Manifest;
+
 // `npm pack --dry-run` only measures — no tarball is written and no workspace:* is resolved.
 const output = execFileSync("npm", ["pack", "--dry-run", "--json"], {
   cwd: packageRoot,
   encoding: "utf8",
   stdio: ["ignore", "pipe", "pipe"],
 });
-const [pack] = JSON.parse(output) as PackResult[];
-if (pack === undefined) {
-  throw new Error("npm pack --dry-run returned no package.");
-}
+const pack = parsePackOutput(output, String(manifest.name ?? ""));
 // Bind to locals so the validation narrows the types for the rest of the script; `Number.isInteger`
 // is a runtime guard the compiler cannot follow through an optional property.
 const packedSize = pack.size;
@@ -106,7 +96,6 @@ for (const file of pack.files) {
 
 // Dependencies and peers must be imported, not inlined. Checked by looking for a bare import of
 // each in the emitted JS: if a package were bundled, no import of it would remain.
-const manifest = JSON.parse(readFileSync(resolve(packageRoot, "package.json"), "utf8")) as Manifest;
 const mustStayExternal = [
   ...Object.keys(manifest.dependencies ?? {}),
   ...Object.keys(manifest.peerDependencies ?? {}),
