@@ -35,9 +35,10 @@ unreleased work on top, so it is not the base — and a number that was set in t
 repo but never published (`quality-core` `0.2.0`) is a dead end that nothing
 counts from. Read the base with `npm view @expaihq/<package> version`.
 
-A bump moves the size approval with it: `approvedIncrease.version` in
-`packages/quality-tools/package-size.json` must equal the new `package.json`
-version, or the gate rejects the recorded approval and the build fails.
+The gate reads `approvedIncrease` in `packages/quality-tools/package-size.json`
+only when a release grows more than 1%. Then its `version` must equal the new
+`package.json` version, or the gate ignores the approval and the build fails.
+An approval for an already-published version is spent and can be deleted.
 
 ## Publishing
 
